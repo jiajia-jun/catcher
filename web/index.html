@@ -167,12 +167,36 @@
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="主导航">
-        <a href="#platforms" class="nav-link" data-nav="platforms">支持平台</a>
-        <a href="#workflow" class="nav-link" data-nav="workflow">工作流程</a>
-        <a href="#features" class="nav-link" data-nav="features">核心功能</a>
-        <a href="#security" class="nav-link" data-nav="security">隐私安全</a>
-        <a href="#download" class="nav-link" data-nav="download">下载安装</a>
-        <a href="#contributors" class="nav-link" data-nav="contributors">Contributors</a>
+        <a href="#platforms" class="nav-link" data-nav="platforms">
+          <span>支持平台</span><span class="nav-link-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#workflow" class="nav-link" data-nav="workflow">
+          <span>工作流程</span><span class="nav-link-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#features" class="nav-link" data-nav="features">
+          <span>核心功能</span><span class="nav-link-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#security" class="nav-link" data-nav="security">
+          <span>隐私安全</span><span class="nav-link-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#download" class="nav-link" data-nav="download">
+          <span>下载安装</span><span class="nav-link-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#contributors" class="nav-link" data-nav="contributors">
+          <span>Contributors</span><span class="nav-link-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <div class="nav-drawer-actions">
+          <a href="#download" class="btn btn-primary nav-drawer-download">前往下载 Windows 版</a>
+          <a
+            href="https://github.com/jiajia-jun/catcher"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            访问 GitHub 开源仓库
+          </a>
+        </div>
       </nav>
 
       <div class="nav-actions">
@@ -198,7 +222,7 @@
           href="https://github.com/jiajia-jun/catcher"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-secondary btn-sm"
+          class="btn btn-secondary btn-sm nav-github-btn"
           aria-label="访问 GitHub 仓库"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -207,7 +231,7 @@
           <span class="btn-github-text">GitHub</span>
         </a>
 
-        <a href="#download" class="btn btn-primary btn-sm">免费下载</a>
+        <a href="#download" class="btn btn-primary btn-sm nav-download-btn">免费下载</a>
 
         <button
           type="button"
@@ -215,14 +239,20 @@
           id="mobile-menu-btn"
           aria-label="展开导航菜单"
           aria-expanded="false"
+          aria-controls="nav-links"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
         </button>
       </div>
     </div>
   </header>
+
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
 
   <main id="top">
     <!-- ========================================================================
@@ -532,73 +562,85 @@
 
         <div class="bento-grid">
           <article class="bento-card reveal" style="--reveal-delay: 0ms">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
-              </svg>
+            <div class="bento-head">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
+                </svg>
+              </div>
+              <h3 class="bento-title">截止时间与时间来源透明可查</h3>
             </div>
-            <h3 class="bento-title">截止时间与时间来源透明可查</h3>
             <p class="bento-desc">
               不同平台时间格式不一。表格不仅展示本地化截止时间，还明确列出「平台给出」「详情页」「年份推断(仅参考)」或「未知」，绝不误导判断。
             </p>
           </article>
 
           <article class="bento-card reveal" style="--reveal-delay: 60ms">
-            <div class="bento-icon is-green">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-              </svg>
+            <div class="bento-head">
+              <div class="bento-icon is-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <h3 class="bento-title">手动标记状态与 3 秒内撤销</h3>
             </div>
-            <h3 class="bento-title">手动标记状态与 3 秒内撤销</h3>
             <p class="bento-desc">
               遇到平台未返回提交状态的作业或线下已交任务，可点击状态标签手动标记「已提交/未提交」，保留平台原始值并支持随时恢复。
             </p>
           </article>
 
           <article class="bento-card reveal" style="--reveal-delay: 120ms">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
-              </svg>
+            <div class="bento-head">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <h3 class="bento-title">显式报错，拒绝静默「空作业」</h3>
             </div>
-            <h3 class="bento-title">显式报错，拒绝静默「空作业」</h3>
             <p class="bento-desc">
               秉持本地优先的可靠性原则：登录态失效、网络超时或接口异常会明确提示并在卡片展示原因，绝不把抓取失败伪装成「今天没作业」。
             </p>
           </article>
 
           <article class="bento-card reveal" style="--reveal-delay: 180ms">
-            <div class="bento-icon is-green">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 5v14M16 5v14"/>
-              </svg>
+            <div class="bento-head">
+              <div class="bento-icon is-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 5v14M16 5v14"/>
+                </svg>
+              </div>
+              <h3 class="bento-title">单行滚轮卡片 + 多重过滤联动</h3>
             </div>
-            <h3 class="bento-title">单行滚轮卡片 + 多重过滤联动</h3>
             <p class="bento-desc">
               点击任一平台卡即可把列表筛选到该平台，再点取消；与课程关键词搜索、「只看本学期」（按 9 月 1 日划线）、「显示已提交」无缝叠加。
             </p>
           </article>
 
           <article class="bento-card reveal" style="--reveal-delay: 240ms">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-              </svg>
+            <div class="bento-head">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                </svg>
+              </div>
+              <h3 class="bento-title">离线可读的本地 SQLite 数据库</h3>
             </div>
-            <h3 class="bento-title">离线可读的本地 SQLite 数据库</h3>
             <p class="bento-desc">
               全部历史作业与状态保存在本地 <code>data/catcher.db</code> 中。即便处于断网环境，依然可以随时打开软件查看已抓到的截止时间与课程清单。
             </p>
           </article>
 
           <article class="bento-card reveal" style="--reveal-delay: 300ms">
-            <div class="bento-icon is-green">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-              </svg>
+            <div class="bento-head">
+              <div class="bento-icon is-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+              </div>
+              <h3 class="bento-title">透明的更新自检与升级日志</h3>
             </div>
-            <h3 class="bento-title">透明的更新自检与升级日志</h3>
             <p class="bento-desc">
               启动时仅向 GitHub Releases 查询最新版本号，请求不附带任何账号或作业信息；发现新版交由你的浏览器打开下载，升级后首次启动自动弹出更新日志。
             </p>
@@ -683,6 +725,17 @@
           <p class="section-desc">
             支持 Windows 10 / 11（x64 与 ARM64）。需要 WebView2 Runtime：安装器会自动检测并处理，便携版要求系统已安装（Windows 11 默认自带）。
           </p>
+        </div>
+
+        <!-- 手机端浏览提示卡 -->
+        <div class="mobile-desktop-tip reveal">
+          <div class="mobile-desktop-tip-title">正在用手机浏览？Catcher 为 Windows 桌面应用</div>
+          <p class="mobile-desktop-tip-desc">
+            你可以复制下方官网地址发到电脑端下载安装，或先点击下方按钮前往 GitHub Releases 收藏备用。
+          </p>
+          <button type="button" class="btn btn-brand btn-sm mobile-copy-btn" id="copy-site-url">
+            复制官网链接：catcher.jiajiajun.top
+          </button>
         </div>
 
         <div class="download-grid">
