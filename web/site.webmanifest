@@ -1,0 +1,18 @@
+{
+  "name": "Catcher — 高校多平台课程作业聚合桌面工具",
+  "short_name": "Catcher",
+  "description": "把雨课堂、学习通、学在重邮、批改网、FiF 口语的作业抓取到一个本地窗口里的开源工具。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#4c6ef5",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
