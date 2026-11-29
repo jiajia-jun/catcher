@@ -37,7 +37,7 @@ Catcher.exe list --data-dir D:\data
 | 参数 | 适用命令 | 说明 |
 | --- | --- | --- |
 | `--data-dir <路径>` | 全部 | 数据目录，等价于界面版 |
-| `--help` | 全部 | 输出该命令用法 |
+| `--help` / `-h` | 全部 | 输出该命令用法 |
 | `--verbose` | `refresh` | 日志同时写到 stderr；默认 stderr 只输出致命错误 |
 
 stdout 只放 JSON，`help` 是唯一例外；stderr 只放诊断信息；命令行日志独立写入 `data/logs/catcher-cli.log`，滚动参数与桌面版一致
@@ -69,7 +69,54 @@ stdout 只放 JSON，`help` 是唯一例外；stderr 只放诊断信息；命令
 
 优先级为 `3 > 1 > 0`；一次刷新里既有登录失效又有网络失败时退出 3，具体看 `data.platforms[]`
 
-## refresh
+---
+
+## 命令介绍
+
+### version
+
+```text
+Catcher.exe version [--data-dir <路径>]
+```
+
+```json
+{ "ok": true, "data": { "version": "1.6.0" } }
+```
+
+首参写成 `--version` 等价于 `version`
+
+### help
+
+```text
+Catcher.exe help
+Catcher.exe --help
+Catcher.exe <命令> --help
+```
+
+- `help`、`--help`、`-h` 输出总用法；`<命令> --help` 输出该命令的用法，例如 `Catcher.exe list --help`
+- 用法文本为英文，写到 stdout，退出 0
+- 未知命令、未知参数等用法错误时，英文提示写 stderr 并附总用法，退出 2
+
+总用法开头如下：
+
+```text
+Catcher command line
+
+Usage:
+  Catcher.exe <command> [options]
+
+Commands:
+  refresh   Refresh platforms and wait until finished
+  list      List assignments
+  status    Show login state, last refresh and counts (no network)
+  mark      Set or clear the manual status of an assignment
+  version   Print the program version
+  help      Print this help
+```
+
+用法文本是英文，JSON 输出里的业务错误消息仍是中文
+
+### refresh
 
 ```text
 Catcher.exe refresh [--platform <平台[,平台]>] [--timeout <时长>] [--verbose] [--data-dir <路径>]
@@ -120,7 +167,7 @@ Catcher.exe refresh [--platform <平台[,平台]>] [--timeout <时长>] [--verbo
 
 失败时 `ok=false`，`error.code` 取首个失败平台的错误码，`data` 仍然完整返回；`status` 取值：`success`、`partial`、`failed`、`canceled`、`skipped`、`busy`
 
-## list
+### list
 
 ```text
 Catcher.exe list [--platform <平台[,平台]>] [--status <状态[,状态]>]
@@ -162,7 +209,7 @@ Catcher.exe list [--platform <平台[,平台]>] [--status <状态[,状态]>]
 
 `lastSeenAt` 即最近一次抓取时间；作业标识用 `id`，刷新不会改变该值；实际输出还可能包含 `courseExternalId`、`deadlineSource`、`deadlineRaw`、`manualStatusAt`
 
-## status
+### status
 
 ```text
 Catcher.exe status [--data-dir <路径>]
@@ -196,7 +243,7 @@ Catcher.exe status [--data-dir <路径>]
 }
 ```
 
-## mark
+### mark
 
 ```text
 Catcher.exe mark <id> --status <submitted|unsubmitted|clear> [--data-dir <路径>]
@@ -213,15 +260,11 @@ Catcher.exe mark <id> --status <submitted|unsubmitted|clear> [--data-dir <路径
 
 输出结构同 `list` 的 `items[]`
 
-## version / help
+---
 
-```json
-{ "ok": true, "data": { "version": "1.6.0" } }
-```
+## 其他
 
-`help` 把纯文本用法写到 stdout，退出 0；未知命令的提示写到 stderr，退出 2
-
-## 错误码
+### 错误码
 
 沿用界面的错误码，并补充命令行专用项：
 
@@ -241,13 +284,15 @@ Catcher.exe mark <id> --status <submitted|unsubmitted|clear> [--data-dir <路径
 | `STORAGE` | 数据库或数据目录读写失败 |
 | `INTERNAL` | 未分类错误 |
 
-## 并发与锁
+### 并发与锁
 
 - 每个平台一把跨进程文件锁，位于 `data/locks/<platform>.lock`
 - 桌面版与命令行同时刷新同一平台时，后到的一方该平台标 `busy`
 - 刷新不同平台互不影响
 - 数据库迁移单独使用 `data/locks/migrate.lock`，另一进程迁移最多等 30 秒
 - 进程退出（含崩溃）后操作系统自动释放锁，不会留下死锁
+
+---
 
 ## 调用示例
 
@@ -305,6 +350,8 @@ if proc.returncode == 3:
     print("需要重新登录")
 print(payload["data"]["platforms"])
 ```
+
+---
 
 ## 已知限制
 
