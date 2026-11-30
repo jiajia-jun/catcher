@@ -1,6 +1,8 @@
 package dto
 
 import (
+	"encoding/json"
+	"strings"
 	"testing"
 	"time"
 
@@ -87,5 +89,20 @@ func TestAssignmentViewOfWithoutManualStatus(t *testing.T) {
 	}
 	if view.ManualStatus != "" || view.ManualStatusAt != "" {
 		t.Fatalf("不应带出手动字段: %#v", view)
+	}
+}
+
+// 手动状态为空时也输出空串，命令行调用方按固定结构解析
+func TestAssignmentViewOfKeepsEmptyManualStatus(t *testing.T) {
+	item := entity.Assignment{
+		Platform: entity.PlatformChaoxing,
+		Status:   entity.StatusUnsubmitted,
+	}
+	body, err := json.Marshal(AssignmentViewOf(item, time.Now()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(body), `"manualStatus":""`) {
+		t.Fatalf("缺少 manualStatus 空串: %s", body)
 	}
 }
