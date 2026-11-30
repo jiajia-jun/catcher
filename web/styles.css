@@ -1592,6 +1592,30 @@ section {
   color: var(--text-secondary);
 }
 
+.footer-legal-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.beian-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  transition: color 0.16s ease;
+}
+
+.beian-link:hover {
+  color: var(--accent-blue);
+}
+
+.beian-icon {
+  height: 16px;
+  width: auto;
+}
+
 /* ==========================================================================
    平板与移动端响应式优化（<= 900px 与 <= 640px）
    ========================================================================== */
