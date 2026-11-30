@@ -37,10 +37,10 @@ Catcher.exe list --data-dir D:\data
 | 参数 | 适用命令 | 说明 |
 | --- | --- | --- |
 | `--data-dir <路径>` | 全部 | 数据目录，等价于界面版 |
-| `--help` / `-h` | 全部 | 输出该命令用法 |
-| `--verbose` | `refresh` | 日志同时写到 stderr；默认 stderr 只输出致命错误 |
+| `--help` | 全部 | 输出该命令用法 |
+| `--verbose` | `refresh` | 日志同时写到 stderr；默认只写日志文件 |
 
-stdout 只放 JSON，`help` 是唯一例外；stderr 只放诊断信息；命令行日志独立写入 `data/logs/catcher-cli.log`，滚动参数与桌面版一致
+stdout 只放 JSON，`help` 是唯一例外；装配阶段失败（数据目录不可写、迁移超时等）同样以 `ok=false` 信封写到 stdout，退出 1；stderr 只放用法提示与诊断信息，`--verbose` 时另有日志；命令行日志独立写入 `data/logs/catcher-cli.log`，滚动参数与桌面版一致
 
 ## 输出信封
 
