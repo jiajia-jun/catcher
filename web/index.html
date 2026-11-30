@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catcher — 高校多平台课程作业聚合桌面工具 | 学习通 · 雨课堂 · 学在重邮 · 批改网 · FiF口语</title>
   <meta name="application-name" content="Catcher">
-  <meta name="description" content="Catcher 是一款永久开源的 Windows 本地桌面工具，将学习通、雨课堂、学在重邮、批改网、FiF 口语的作业抓取到一个本地窗口统一查看与跳转。所有数据保存在本机 SQLite，登录凭据经 Windows DPAPI 加密，无任何中转服务器。">
+  <meta name="description" content="Catcher 是一款永久开源的 Windows 本地桌面工具，将学习通、雨课堂、学在重邮、批改网、FiF 口语的作业抓取到一个本地窗口统一查看与跳转。所有数据保存在本机 SQLite，登录凭据经 Windows DPAPI 加密，无任何中转服务器">
   <meta name="keywords" content="Catcher,课程作业聚合,学习通,雨课堂,学在重邮,TronClass,批改网,FiF口语,高校作业管理,Windows桌面软件,本地优先,开源工具">
   <meta name="author" content="SheckHall">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0d1117" id="meta-theme-color">
   <link rel="canonical" href="https://catcher.jiajiajun.top/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="manifest" href="./site.webmanifest">
   <link rel="stylesheet" href="./styles.css">
 
@@ -21,11 +22,11 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://catcher.jiajiajun.top/">
   <meta property="og:title" content="Catcher — 把五个平台的课程作业，收进一个安静的本地窗口">
-  <meta property="og:description" content="聚合学习通、雨课堂、学在重邮、批改网、FiF 口语作业。纯本地桌面运行，SQLite 落盘，Windows DPAPI 加密凭据，无中转、无遥测、Apache-2.0 永久开源。">
+  <meta property="og:description" content="聚合学习通、雨课堂、学在重邮、批改网、FiF 口语作业。纯本地桌面运行，SQLite 落盘，Windows DPAPI 加密凭据，无中转、无遥测、Apache-2.0 永久开源">
   <meta property="og:image" content="https://catcher.jiajiajun.top/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Catcher — 高校多平台课程作业聚合桌面工具">
-  <meta name="twitter:description" content="一个把雨课堂、学习通、学在重邮、批改网、FiF 口语的作业抓取到一个本地窗口里的开源工具。">
+  <meta name="twitter:description" content="一个把雨课堂、学习通、学在重邮、批改网、FiF 口语的作业抓取到一个本地窗口里的开源工具">
   <meta name="twitter:image" content="https://catcher.jiajiajun.top/og-cover.png">
 
   <!-- 首屏防闪烁主题初始化 -->
@@ -68,7 +69,7 @@
           "https://github.com/jiajia-jun/catcher"
         ],
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
-        "description": "Catcher 是一款基于 Wails v2 + Go + Vue 3 构建的开源 Windows 桌面应用，把雨课堂、学习通、学在重邮、批改网、FiF 口语的作业抓取到一个本地窗口集中查看与跳转，所有数据仅保存在本机。",
+        "description": "Catcher 是一款基于 Wails v2 + Go + Vue 3 构建的开源 Windows 桌面应用，把雨课堂、学习通、学在重邮、批改网、FiF 口语的作业抓取到一个本地窗口集中查看与跳转，所有数据仅保存在本机",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -100,7 +101,7 @@
             "name": "为什么 Windows SmartScreen 会提示「未知发布者」？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Catcher 属于开源个人学习项目，安装包与可执行程序未购买商业代码签名证书，Windows SmartScreen 提示未知发布者属于正常现象。"
+              "text": "Catcher 属于开源个人学习项目，安装包与可执行程序未购买商业代码签名证书，Windows SmartScreen 提示未知发布者属于正常现象"
             }
           },
           {
@@ -108,7 +109,7 @@
             "name": "为什么安装目录不能选择 Program Files？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Catcher 默认在程序同级 data/ 目录保存本地配置、数据库与日志，要求安装目录对当前 Windows 用户可写。Program Files 默认仅管理员可写，因此安装器支持免管理员权限安装到当前用户目录或 D:、E: 等非系统盘。"
+              "text": "Catcher 默认在程序同级 data/ 目录保存本地配置、数据库与日志，要求安装目录对当前 Windows 用户可写。Program Files 默认仅管理员可写，因此安装器支持免管理员权限安装到当前用户目录或 D:、E: 等非系统盘"
             }
           },
           {
@@ -116,7 +117,7 @@
             "name": "如何卸载或升级而不丢失已绑定的平台与作业记录？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "更新时直接安装到旧版本相同目录下即可；卸载程序在询问是否删除数据时选择保留，作业记录、登录态和日志会继续留在 data/ 目录中，重新安装到同一目录即可恢复。"
+              "text": "更新时直接安装到旧版本相同目录下即可；卸载程序在询问是否删除数据时选择保留，作业记录、登录态和日志会继续留在 data/ 目录中，重新安装到同一目录即可恢复"
             }
           },
           {
@@ -124,7 +125,7 @@
             "name": "Catcher 会上传账号密码或作业数据到服务器吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不会。Catcher 不部署任何后端或中转服务器，不监听本地端口，也不收集任何遥测。所有作业数据留在本地 SQLite，登录态和学习通密码经 Windows DPAPI 加密存储，仅当前 Windows 用户可解密。"
+              "text": "不会。Catcher 不部署任何后端或中转服务器，不监听本地端口，也不收集任何遥测。所有作业数据留在本地 SQLite，登录态和学习通密码经 Windows DPAPI 加密存储，仅当前 Windows 用户可解密"
             }
           }
         ]
@@ -272,9 +273,9 @@
           </h1>
 
           <p class="hero-subtitle reveal" style="--reveal-delay: 120ms">
-            不用再每天轮流打开<strong>学习通、雨课堂、学在重邮、批改网、FiF 口语</strong>反复核对截止时间。
-            Catcher 在本机一键抓取并汇总课程作业与提交状态，点击作业标题即可直达提交页；
-            <strong>所有数据只留在本机，无任何中转服务器。</strong>
+            不用再每天轮流打开<strong>学习通、雨课堂、学在重邮、批改网、FiF 口语</strong>反复核对截止时间
+            Catcher 在本机一键抓取并汇总课程作业与提交状态，点击作业标题即可直达提交页<br>
+            <strong>所有数据只留在本机，无任何中转服务器</strong>
           </p>
 
           <div class="hero-cta reveal" style="--reveal-delay: 180ms">
@@ -333,7 +334,7 @@
                 <p class="placeholder-title">软件实机演示视频占位区</p>
                 <p class="placeholder-desc">
                   此处留白用于放置 Catcher 实机操作演示视频（MP4 / WebM，建议 1920×1080 或 1920×1200）。
-                  建议展示「勾选平台 → 并发刷新进度 → 课程搜索筛选 → 点击标题直达提交页」完整流程。
+                  建议展示「勾选平台 → 并发刷新进度 → 课程搜索筛选 → 点击标题直达提交页」完整流程
                 </p>
                 <span class="placeholder-path">预留文件路径：web/assets/hero-demo.mp4（支持亮/暗主题双封面 poster）</span>
               </div>
@@ -352,7 +353,7 @@
           <div class="section-eyebrow">多平台统一聚合</div>
           <h2 class="section-title">五大高校常用作业平台，如实标注验证状态</h2>
           <p class="section-desc">
-            每个平台拥有独立的限速器与抓取适配器，单平台报错或过期不会拖垮其他平台。我们坚持把已验证能力与实验性限制坦诚写明。
+            <strong>每个平台拥有独立的限速器与抓取适配器，单平台报错或过期不会拖垮其他平台</strong><br>我们坚持把已验证能力与实验性限制坦诚写明
           </p>
         </div>
 
@@ -367,7 +368,7 @@
               扫码登录 / 手机号 + 密码
             </div>
             <p class="platform-note">
-              使用 <code>taskrefId</code> 精确去重，避免同课同名作业合并；点击标题打开该课程「作业」列表。
+              使用 <code>taskrefId</code> 精确去重，避免同课同名作业合并；点击标题打开该课程「作业」列表
             </p>
           </article>
 
@@ -381,7 +382,7 @@
               导入浏览器 Session
             </div>
             <p class="platform-note">
-              校园站点仅开放 HTTP，Session 在站内明文传输，建议连接校园网或 VPN 后导入使用。
+              校园站点仅开放 HTTP，Session 在站内明文传输，建议连接校园网或 VPN 后导入使用
             </p>
           </article>
 
@@ -395,7 +396,7 @@
               微信扫码登录
             </div>
             <p class="platform-note">
-              H5 Token 到期可在 SSO 有效期内自动续期；应用关闭几小时后需重新扫码，点击标题直达详情页。
+              H5 Token 到期可在 SSO 有效期内自动续期；应用关闭几小时后需重新扫码，点击标题直达详情页
             </p>
           </article>
 
@@ -409,7 +410,7 @@
               扫描二维码
             </div>
             <p class="platform-note">
-              支持基础作业抓取与跳转，部分作业类型尚未覆盖全，少数账号或题目可能出现无法跳转的情况。
+              支持基础作业抓取与跳转，部分作业类型尚未覆盖全，少数账号或题目可能出现无法跳转的情况
             </p>
           </article>
 
@@ -423,7 +424,7 @@
               微信扫码登录
             </div>
             <p class="platform-note">
-              抓取未完成与已完成作文任务；当前仅抓取列表第一页，作业较多时可能漏掉更早记录。
+              抓取未完成与已完成作文任务；当前仅抓取列表第一页，作业较多时可能漏掉更早记录
             </p>
           </article>
         </div>
@@ -438,9 +439,6 @@
         <div class="section-header reveal">
           <div class="section-eyebrow">三步上手</div>
           <h2 class="section-title">从绑定登录到直达作答，顺着一条线完成</h2>
-          <p class="section-desc">
-            随着页面从上到下滚动，左侧导轨逐节推进，带你走完 Catcher 的日常工作流。下方三处界面图均为预留空白占位。
-          </p>
         </div>
 
         <div class="workflow-wrap" id="workflow-wrap">
@@ -455,7 +453,7 @@
               <div class="step-kicker">STEP 01 · 绑定平台</div>
               <h3 class="step-title">扫码或导入会话，安全绑定你的课程账号</h3>
               <p class="step-desc">
-                无需在软件里暴露多套复杂配置。依据平台特性提供原生扫码、账号密码或浏览器 Session 导入弹窗，等待扫码时还能一键「换一张」二维码。
+                无需在软件里暴露多套复杂配置。依据平台特性提供原生扫码、账号密码或浏览器 Session 导入弹窗，等待扫码时还能一键「换一张」二维码
               </p>
               <ul class="step-points">
                 <li>学习通支持二维码与手机号 + 密码双通道登录</li>
@@ -487,7 +485,7 @@
               <div class="step-kicker">STEP 02 · 并发抓取</div>
               <h3 class="step-title">勾选需要刷新的平台，实时掌握抓取进度</h3>
               <p class="step-desc">
-                顶部平台概览卡单行排列，鼠标悬停即可用滚轮横向切换。勾选参与「刷新已勾选」的平台并自动记入配置，也能针对单个平台随时刷新或取消。
+                顶部平台概览卡单行排列，鼠标悬停即可用滚轮横向切换。勾选参与「刷新已勾选」的平台并自动记入配置，也能针对单个平台随时刷新或取消
               </p>
               <ul class="step-points">
                 <li>各平台并发独立运行，单个平台失败不影响其余平台</li>
@@ -519,7 +517,7 @@
               <div class="step-kicker">STEP 03 · 筛选与直达</div>
               <h3 class="step-title">一表看清截止时间，点击标题跳转或手动标记</h3>
               <p class="step-desc">
-                所有作业汇总到同一张高可读性表格，明确标注截止时间及时间来源。按课程/标题搜索、点选平台卡快速过滤，并随时开关「只看本学期」与「显示已提交」。
+                所有作业汇总到同一张高可读性表格，明确标注截止时间及时间来源。按课程/标题搜索、点选平台卡快速过滤，并随时开关「只看本学期」与「显示已提交」
               </p>
               <ul class="step-points">
                 <li>点击作业标题调用系统默认浏览器直达提交页或课程作业列表</li>
@@ -554,9 +552,9 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="section-eyebrow">克制但趁手</div>
-          <h2 class="section-title">围绕真实赶作业场景打磨的细节能力</h2>
+          <h2 class="section-title">Catcher旨在解决真实作业分散的痛点</h2>
           <p class="section-desc">
-            不做花哨的云端账号与繁琐菜单，每一项能力都服务于「更快发现未交作业、准确判断紧急程度」。
+            没有花哨的云端账号与繁琐菜单，每一项能力都服务于「更快发现未交作业、准确判断紧急程度」
           </p>
         </div>
 
@@ -571,7 +569,7 @@
               <h3 class="bento-title">截止时间与时间来源透明可查</h3>
             </div>
             <p class="bento-desc">
-              不同平台时间格式不一。表格不仅展示本地化截止时间，还明确列出「平台给出」「详情页」「年份推断(仅参考)」或「未知」，绝不误导判断。
+              不同平台时间格式不一。表格不仅展示截止时间，还明确列出「平台给出」「详情页」「年份推断(仅参考)」或「未知」
             </p>
           </article>
 
@@ -585,7 +583,7 @@
               <h3 class="bento-title">手动标记状态与 3 秒内撤销</h3>
             </div>
             <p class="bento-desc">
-              遇到平台未返回提交状态的作业或线下已交任务，可点击状态标签手动标记「已提交/未提交」，保留平台原始值并支持随时恢复。
+              支持点击状态标签手动标记「已提交/未提交」，保留平台原始值并支持随时恢复
             </p>
           </article>
 
@@ -597,10 +595,10 @@
                   <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
                 </svg>
               </div>
-              <h3 class="bento-title">显式报错，拒绝静默「空作业」</h3>
+              <h3 class="bento-title">显式报错，拒绝静默</h3>
             </div>
             <p class="bento-desc">
-              秉持本地优先的可靠性原则：登录态失效、网络超时或接口异常会明确提示并在卡片展示原因，绝不把抓取失败伪装成「今天没作业」。
+              Catcher秉持本地优先的可靠性原则：登录态失效、网络超时或接口异常会明确提示并在卡片展示原因，绝不把抓取失败伪装成「今天没作业」
             </p>
           </article>
 
@@ -611,10 +609,10 @@
                   <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 5v14M16 5v14"/>
                 </svg>
               </div>
-              <h3 class="bento-title">单行滚轮卡片 + 多重过滤联动</h3>
+              <h3 class="bento-title">平台卡片 + 多重过滤</h3>
             </div>
             <p class="bento-desc">
-              点击任一平台卡即可把列表筛选到该平台，再点取消；与课程关键词搜索、「只看本学期」（按 9 月 1 日划线）、「显示已提交」无缝叠加。
+              点击任一平台卡即可查看当前平台的作业；与课程关键词搜索、「只看本学期」、「显示已提交」无缝叠加
             </p>
           </article>
 
@@ -625,10 +623,10 @@
                   <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
                 </svg>
               </div>
-              <h3 class="bento-title">离线可读的本地 SQLite 数据库</h3>
+              <h3 class="bento-title">离线可读的作业数据</h3>
             </div>
             <p class="bento-desc">
-              全部历史作业与状态保存在本地 <code>data/catcher.db</code> 中。即便处于断网环境，依然可以随时打开软件查看已抓到的截止时间与课程清单。
+              全部历史作业与状态保存在本地。即便处于断网环境，依然可以随时打开软件查看已抓到的截止时间与课程清单
             </p>
           </article>
 
@@ -642,7 +640,7 @@
               <h3 class="bento-title">透明的更新自检与升级日志</h3>
             </div>
             <p class="bento-desc">
-              启动时仅向 GitHub Releases 查询最新版本号，请求不附带任何账号或作业信息；发现新版交由你的浏览器打开下载，升级后首次启动自动弹出更新日志。
+              启动时仅向 GitHub Releases 查询最新版本号，请求不附带任何账号或作业信息；发现新版交由本地浏览器打开下载，并在升级后首次启动时自动弹出更新日志
             </p>
           </article>
         </div>
@@ -658,7 +656,7 @@
           <div class="section-eyebrow">安全与隐私底线</div>
           <h2 class="section-title">本地化 × 无三方：你的凭据与作业只属于这台电脑</h2>
           <p class="section-desc">
-            Catcher 在立项之初就定下两条不可妥协的工程底线——评审每一行代码改动都按这两条把关。
+            Catcher 在立项之初就定下两条不可妥协的工程底线——评审每一行代码改动都按这两条把关
           </p>
         </div>
 
@@ -667,14 +665,14 @@
             <div class="pillar-box">
               <h3 class="pillar-title">底线一：本地化 <span>Local-First</span></h3>
               <p>
-                配置（<code>catcher.yaml</code>）、数据库（<code>catcher.db</code>）与日志（<code>logs/catcher.log</code>）全部落在安装同级 <code>data/</code> 目录，或通过 <code>--data-dir</code> / <code>CATCHER_DATA_DIR</code> 显式指定本地磁盘路径。目录不可写时直接报错，绝不悄悄回退到 C 盘或临时目录。
+                配置（<code>catcher.yaml</code>）、数据库（<code>catcher.db</code>）与日志（<code>logs/catcher.log</code>）全部落在安装同级 <code>data/</code> 目录，或通过 <code>--data-dir</code> / <code>CATCHER_DATA_DIR</code> 显式指定本地磁盘路径（目录不可写时直接报错）
               </p>
             </div>
 
             <div class="pillar-box">
               <h3 class="pillar-title">底线二：无三方 <span>Zero Relay</span></h3>
               <p>
-                不部署后端服务器，不接入统计 SDK、崩溃上报或云同步账号体系，也不要求安装任何浏览器扩展。所有出站 HTTP 请求仅直连五个学习平台本身与 GitHub Releases 版本接口。
+                不部署后端服务器，不接入统计 SDK、崩溃上报或云同步账号体系，也不要求安装任何浏览器扩展。所有出站 HTTP 请求仅直连五个学习平台本身与 GitHub Releases 版本接口
               </p>
             </div>
           </div>
@@ -686,7 +684,7 @@
               </span>
               <div>
                 <strong>Windows DPAPI 系统级加密存储</strong>
-                <p>所有平台登录态（含批改网与 FiF 口语 Cookie）以及学习通密码均经过 Windows DPAPI 加密后写入本地 SQLite，仅当前 Windows 登录用户可解密。</p>
+                <p>所有平台登录态（含批改网与 FiF 口语 Cookie）以及学习通密码均经过 Windows DPAPI 加密后写入本地 SQLite，仅当前 Windows 登录用户可解密</p>
               </div>
             </div>
 
@@ -696,7 +694,7 @@
               </span>
               <div>
                 <strong>不监听本地端口，无后台驻留服务</strong>
-                <p>采用 Wails 原生绑定通信，程序仅在用户打开窗口主动触发登录或刷新时发出出站请求，关闭窗口即彻底退出。</p>
+                <p>采用 Wails 原生绑定通信，程序仅在用户打开窗口主动触发登录或刷新时发出出站请求，关闭窗口即彻底退出</p>
               </div>
             </div>
 
@@ -706,7 +704,7 @@
               </span>
               <div>
                 <strong>日志严格打码脱敏</strong>
-                <p>本地日志与失败留底不会记录 <code>Cookie</code>、<code>Set-Cookie</code>、<code>Authorization</code>、账号密码、Token 或二维码原始内容。</p>
+                <p>本地日志与失败留底不会记录 <code>Cookie</code>、<code>Set-Cookie</code>、<code>Authorization</code>、账号密码、Token 或二维码原始内容</p>
               </div>
             </div>
           </div>
@@ -723,7 +721,7 @@
           <div class="section-eyebrow">获取 Catcher v1.5.1</div>
           <h2 class="section-title">下载 Windows 客户端，免管理员权限即可安装</h2>
           <p class="section-desc">
-            支持 Windows 10 / 11（x64 与 ARM64）。需要 WebView2 Runtime：安装器会自动检测并处理，便携版要求系统已安装（Windows 11 默认自带）。
+            支持 Windows 10 / 11（x64 与 ARM64）。需要 WebView2 Runtime：安装器会自动检测并处理，便携版要求系统已安装（Windows 11 默认自带）
           </p>
         </div>
 
@@ -731,7 +729,7 @@
         <div class="mobile-desktop-tip reveal">
           <div class="mobile-desktop-tip-title">正在用手机浏览？Catcher 为 Windows 桌面应用</div>
           <p class="mobile-desktop-tip-desc">
-            你可以复制下方官网地址发到电脑端下载安装，或先点击下方按钮前往 GitHub Releases 收藏备用。
+            你可以复制下方官网地址发到电脑端下载安装，或先点击下方按钮前往 GitHub Releases 收藏备用
           </p>
           <button type="button" class="btn btn-brand btn-sm mobile-copy-btn" id="copy-site-url">
             复制官网链接：catcher.jiajiajun.top
@@ -747,7 +745,7 @@
               </div>
               <div class="download-file">Catcher-1.5.1-amd64-installer.exe</div>
               <p class="download-desc">
-                默认安装到当前用户目录，<strong>无需管理员权限</strong>；支持安装时选择 D:、E: 等任意当前用户可写的本地磁盘目录，并自动引导 WebView2。
+                默认安装到当前用户目录，<strong>无需管理员权限</strong>；支持安装时选择 D:、E: 等任意当前用户可写的本地磁盘目录，并自动引导 WebView2
               </p>
             </div>
             <a
@@ -768,7 +766,7 @@
               </div>
               <div class="download-file">Catcher-windows-amd64.zip</div>
               <p class="download-desc">
-                免安装绿色压缩包。解压到任意当前用户可写的本地文件夹，直接双击 <code>Catcher.exe</code> 运行，数据默认存放在同级 <code>data/</code> 目录。
+                免安装绿色压缩包。解压到任意当前用户可写的本地文件夹，直接双击 <code>Catcher.exe</code> 运行，数据默认存放在同级 <code>data/</code> 目录
               </p>
             </div>
             <a
@@ -789,7 +787,7 @@
               </div>
               <div class="download-file">Catcher-windows-arm64.zip</div>
               <p class="download-desc">
-                针对搭载骁龙等 ARM64 处理器的 Windows 10/11 笔记本原生编译，由 GitHub Actions CI 自动构建发布，解压即可使用。
+                针对搭载骁龙等 ARM64 处理器的 Windows 10/11 笔记本原生编译，由 GitHub Actions CI 自动构建发布，解压即可使用
               </p>
             </div>
             <a
@@ -805,23 +803,23 @@
 
         <div class="faq-box reveal" aria-label="常见问题与已知限制">
           <details class="faq-item">
-            <summary>为什么 Windows SmartScreen 会弹出「Windows 已保护你的电脑 / 未知发布者」？</summary>
+            <summary>为什么安装的时候 Windows SmartScreen 会弹出「Windows 已保护你的电脑 / 未知发布者」？</summary>
             <div class="faq-body">
-              Catcher 是完全开源的个人学习项目，未购买商业代码签名证书，因此 SmartScreen 提示未知发布者属于正常情况。你可以核对 GitHub Releases 构建工作流（<code>.github/workflows/build.yml</code>）或直接按照仓库源码说明自行编译。
+              Catcher 是完全开源的个人学习项目，未购买商业代码签名证书，因此 SmartScreen 提示未知发布者属于正常情况
             </div>
           </details>
 
           <details class="faq-item">
             <summary>为什么不能安装到 C:\Program Files，且不建议放在网盘或映射盘？</summary>
             <div class="faq-body">
-              程序默认将数据库与配置文件写入安装目录同级的 <code>data/</code>，普通用户对 <code>Program Files</code> 没有写权限，因此安装器会主动拦截并提示更换目录；此外 SQLite 的文件锁在网络盘、映射盘上不可靠，建议安装在本地磁盘。如需自定义数据目录，可使用 <code>--data-dir &lt;path&gt;</code> 或环境变量 <code>CATCHER_DATA_DIR</code>。
+              程序默认将数据库与配置文件写入安装目录同级的 <code>data/</code>，普通用户对 <code>Program Files</code> 没有写权限，因此安装器会主动拦截并提示更换目录；此外 SQLite 的文件锁在网络盘、映射盘上不可靠，建议安装在本地磁盘。如需自定义数据目录，可使用 <code>--data-dir &lt;path&gt;</code> 或环境变量 <code>CATCHER_DATA_DIR</code>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>更新版本或卸载软件时，已绑定的平台与作业记录会丢失吗？</summary>
             <div class="faq-body">
-              不会。更新时只需直接安装到旧版本<strong>相同目录</strong>下即可平滑继承。卸载程序位于安装目录下，卸载时会询问是否一并删除数据；选择保留时，作业记录、登录态和日志会继续留在 <code>data/</code> 里，重新安装到同目录即可继续使用。
+              不会。更新时只需直接安装到旧版本<strong>相同目录</strong>下即可平滑继承。卸载程序位于安装目录下，卸载时会询问是否一并删除数据；选择保留时，作业记录、登录态和日志会继续留在 <code>data/</code> 里，重新安装到同目录即可继续使用
             </div>
           </details>
 
@@ -829,11 +827,11 @@
             <summary>当前版本（v1.5.1）有哪些已知限制？</summary>
             <div class="faq-body">
               <ul>
-                <li><strong>设置页面部分选项只读：</strong>日志级别、主题等配置位于 <code>data/catcher.yaml</code>，修改后需重启生效；界面目前直接支持修改各平台是否参与刷新。</li>
-                <li><strong>学在重邮：</strong>当前仅支持导入浏览器 Session，失效后需重新导入，暂不支持 CAS 自动登录。</li>
-                <li><strong>学习通：</strong>点击作业标题会先打开该课程「作业」列表，需在列表内再点一次进入作答。</li>
-                <li><strong>雨课堂与批改网（实验性）：</strong>雨课堂部分作业类型尚未覆盖全；批改网目前只抓列表第一页，作业极多时可能漏掉更早记录。</li>
-                <li><strong>FiF 口语：</strong>仅支持微信扫码；应用关闭几个小时后需重新扫码，打开作业详情要求浏览器本身已登录 FiF。</li>
+                <li><strong>设置页面部分选项只读：</strong>日志级别、主题等配置位于 <code>data/catcher.yaml</code>，修改后需重启生效；界面目前直接支持修改各平台是否参与刷新</li>
+                <li><strong>学在重邮：</strong>当前仅支持导入浏览器 Session，失效后需重新导入，暂不支持 CAS 自动登录</li>
+                <li><strong>学习通：</strong>点击作业标题会先打开该课程「作业」列表，需在列表内再点一次进入作答</li>
+                <li><strong>雨课堂与批改网（实验性）：</strong>雨课堂部分作业类型尚未覆盖全；批改网目前只抓列表第一页，作业极多时可能漏掉更早记录</li>
+                <li><strong>FiF 口语：</strong>仅支持微信扫码；应用关闭几个小时后需重新扫码，打开作业详情要求浏览器本身已登录 FiF</li>
               </ul>
             </div>
           </details>
@@ -850,7 +848,7 @@
           <div class="section-eyebrow">Open Source Community</div>
           <h2 class="section-title">Contributors</h2>
           <p class="section-desc">
-            感谢每一位参与架构设计、接口抓包整理、代码实现与提出好想法的贡献者。按仓库《贡献指南》约定，被采纳的方案与思路同样会在发布提交中获得署名致谢。
+            感谢每一位参与架构设计、接口抓包整理、代码实现与提出好想法的贡献者。按仓库《贡献指南》约定，被采纳的方案与思路同样会在发布提交中获得署名致谢
           </p>
         </div>
 
@@ -868,7 +866,7 @@
                 </div>
               </div>
               <p class="contributor-bio">
-                项目发起人与主要维护者，负责各教学平台抓包分析与接口文档编写、多平台适配器与 DPAPI 凭据加密实现，以及 Wails 桌面端功能开发。
+                项目发起人与主要维护者，负责各教学平台抓包分析与接口文档编写、多平台适配器与 DPAPI 凭据加密实现，以及 Wails 桌面端功能开发
               </p>
             </div>
             <a
@@ -894,7 +892,7 @@
                 </div>
               </div>
               <p class="contributor-bio">
-                核心贡献者，负责 Catcher 总体分层架构设计、CI/CD 自动化测试与发版流水线建设，以及工程规范与双语文档共建。
+                核心贡献者，负责 Catcher 总体分层架构设计、CI/CD 自动化测试与发版流水线建设，以及工程规范与双语文档共建
               </p>
             </div>
             <a
@@ -920,7 +918,7 @@
                 </div>
               </div>
               <p class="contributor-bio">
-                社区贡献者，在 v1.4.0 作业跳转功能与版本迭代中提供了关键想法与方案共建。
+                社区贡献者，在 v1.4.0 作业跳转功能的开发中提供了关键想法
               </p>
             </div>
             <a
@@ -943,7 +941,7 @@
                 </div>
               </div>
               <p class="contributor-bio">
-                欢迎提交 Issue 反馈问题、补全接口文档中「未证实」字段，或阅读贡献指南后发起 Pull Request。
+                欢迎提交 Issue 反馈问题、补全接口文档中「未证实」字段，阅读贡献指南后发起 PR，亦或是在 Discussions 中提出你的好想法
               </p>
             </div>
             <a
@@ -979,7 +977,7 @@
             </span>
           </div>
           <p>
-            一个把雨课堂、学习通、学在重邮、批改网、FiF 口语的作业抓取到一个本地窗口里的开源工具。
+            一个把雨课堂、学习通、学在重邮、批改网、FiF 口语的作业抓取到一个本地窗口里的开源工具
           </p>
           <span class="forever-badge">此项目将永久开源 · Apache-2.0</span>
         </div>
@@ -1022,7 +1020,7 @@
           <span>部署域名：catcher.jiajiajun.top</span>
         </div>
         <div>
-          免责声明：Catcher 是非官方的个人学习项目，与雨课堂、学习通、学在重邮、批改网、FiF 口语及其运营方没有任何关联。仓库内的接口文档由公开页面整理而来，仅用于学习与技术研究。使用者应自行遵守各平台用户协议及法律法规，不得用于商业用途、批量抓取或干扰平台服务；按 Apache 2.0 许可证「按现状」提供。
+          免责声明：Catcher 是非官方的个人学习项目，与雨课堂、学习通、学在重邮、批改网、FiF 口语及其运营方没有任何关联。仓库内的接口文档由公开页面整理而来，仅用于学习与技术研究。使用者应自行遵守各平台用户协议及法律法规，不得用于商业用途、批量抓取或干扰平台服务；按 Apache 2.0 许可证「按现状」提供
         </div>
       </div>
     </div>
