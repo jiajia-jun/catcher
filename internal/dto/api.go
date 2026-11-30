@@ -66,7 +66,7 @@ type AssignmentView struct {
 	Title            string `json:"title"`
 	Status           string `json:"status"`         // 有效状态：有手动值用手动值
 	PlatformStatus   string `json:"platformStatus"` // 平台给出的原始状态
-	ManualStatus     string `json:"manualStatus,omitempty"`
+	ManualStatus     string `json:"manualStatus"`
 	ManualStatusAt   string `json:"manualStatusAt,omitempty"`
 	Phase            string `json:"phase"`
 	DeadlineAt       string `json:"deadlineAt,omitempty"`
