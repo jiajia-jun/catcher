@@ -70,7 +70,7 @@
     var copyTimer = null;
 
     function markCopied() {
-      copyBtn.textContent = '已复制：https://catcher.jiajiajun.top';
+      copyBtn.textContent = '已复制：http://catcher.jiajiajun.top';
       if (copyTimer) clearTimeout(copyTimer);
       copyTimer = setTimeout(function () {
         copyBtn.textContent = defaultLabel;
@@ -93,7 +93,7 @@
     }
 
     copyBtn.addEventListener('click', function () {
-      var url = 'https://catcher.jiajiajun.top';
+      var url = 'http://catcher.jiajiajun.top';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(markCopied).catch(function () {
           fallbackCopy(url);
