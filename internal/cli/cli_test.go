@@ -335,6 +335,46 @@ func TestRefreshFailureExitsTwoOrThree(t *testing.T) {
 	}
 }
 
+func TestRefreshRateLimitedExitsOne(t *testing.T) {
+	svc := &fakeService{refresh: []service.PlatformResult{
+		{
+			Platform: entity.PlatformChaoxing,
+			Status:   entity.RunSuccess,
+			Run:      entity.FetchRun{ID: 1, ItemsSeen: 1, ItemsUpserted: 1},
+		},
+		{
+			Platform:   entity.PlatformYuketang,
+			Status:     entity.RunRateLimited,
+			RetryAfter: 30 * time.Second,
+		},
+	}}
+	res := execute(svc, "refresh")
+	if res.code != ExitFailure {
+		t.Fatalf("退出码 = %d, want 1", res.code)
+	}
+	env := decode(t, res.stdout)
+	if env.OK {
+		t.Fatal("限流时 ok 应为 false")
+	}
+	if env.Error == nil || env.Error.Code != "RATE_LIMITED" {
+		t.Fatalf("错误 = %#v", env.Error)
+	}
+	var data refreshData
+	if err := json.Unmarshal(env.Data, &data); err != nil {
+		t.Fatal(err)
+	}
+	if len(data.Platforms) != 2 {
+		t.Fatalf("平台数 = %d, want 2", len(data.Platforms))
+	}
+	limited := data.Platforms[1]
+	if limited.Status != "rate_limited" || limited.RetryAfterSeconds != 30 {
+		t.Fatalf("受限平台 = %#v", limited)
+	}
+	if data.Platforms[0].RetryAfterSeconds != 0 {
+		t.Fatalf("正常平台不应带等待时间: %#v", data.Platforms[0])
+	}
+}
+
 func TestRefreshTimeout(t *testing.T) {
 	svc := &fakeService{
 		enabled:          []entity.Platform{entity.PlatformChaoxing},
