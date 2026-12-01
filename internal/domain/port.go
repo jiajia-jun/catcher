@@ -102,4 +102,10 @@ type FetchRunRepository interface {
 
 	// LatestRuns 返回每个平台最近一次刷新记录，结果只包含有记录的平台
 	LatestRuns(ctx context.Context) (map[entity.Platform]entity.FetchRun, error)
+
+	// RecentStarts 返回平台最近 limit 次抓取的开始时间，按新到旧
+	RecentStarts(ctx context.Context, platform entity.Platform, limit int) ([]time.Time, error)
+
+	// PruneRuns 每个平台只保留最近 keepPerPlatform 条记录，其余删除
+	PruneRuns(ctx context.Context, keepPerPlatform int) error
 }

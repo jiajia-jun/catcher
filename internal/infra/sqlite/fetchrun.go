@@ -149,6 +149,53 @@ func (r *FetchRunRepo) LatestRuns(ctx context.Context) (map[entity.Platform]enti
 	return out, nil
 }
 
+// RecentStarts 返回平台最近 limit 次抓取的开始时间，按新到旧
+// 按 id 而不是 started_at 排序：started_at 只到秒，同秒多次刷新分不出先后
+func (r *FetchRunRepo) RecentStarts(ctx context.Context, platform entity.Platform, limit int) ([]time.Time, error) {
+	if limit <= 0 {
+		return nil, nil
+	}
+	var rows []string
+	if err := r.db.SQL().SelectContext(ctx, &rows, `
+		SELECT started_at FROM fetch_runs
+		WHERE platform = ?
+		ORDER BY id DESC
+		LIMIT ?`, string(platform), limit); err != nil {
+		return nil, fmt.Errorf("查询刷新记录失败: %w", err)
+	}
+
+	out := make([]time.Time, 0, len(rows))
+	for _, raw := range rows {
+		started, err := parseTime(raw)
+		if err != nil {
+			return nil, fmt.Errorf("解析刷新 started_at 失败: %w", err)
+		}
+		out = append(out, started)
+	}
+	return out, nil
+}
+
+// PruneRuns 每个平台只保留最近 keepPerPlatform 条记录
+// 外键行为：fetch_issues 随记录级联删除，assignments.last_run_id 置空
+func (r *FetchRunRepo) PruneRuns(ctx context.Context, keepPerPlatform int) error {
+	if keepPerPlatform <= 0 {
+		return nil
+	}
+	return r.db.WithTx(ctx, func(tx *sqlx.Tx) error {
+		for _, platform := range entity.AllPlatforms() {
+			if _, err := tx.ExecContext(ctx, `
+				DELETE FROM fetch_runs
+				WHERE platform = ?
+				  AND id NOT IN (
+					SELECT id FROM fetch_runs WHERE platform = ? ORDER BY id DESC LIMIT ?
+				  )`, string(platform), string(platform), keepPerPlatform); err != nil {
+				return fmt.Errorf("清理刷新记录失败: %w", err)
+			}
+		}
+		return nil
+	})
+}
+
 type issueRow struct {
 	Scope   string `db:"scope"`
 	Ref     string `db:"ref"`

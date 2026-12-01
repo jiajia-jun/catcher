@@ -91,6 +91,9 @@ type Service struct {
 	now      func() time.Time
 	logger   logger.Logger
 
+	// fakeRefreshDelay 是桌面版假刷新保留的时间感，测试可置 0
+	fakeRefreshDelay time.Duration
+
 	emitMu sync.RWMutex
 	emit   func(name string, payload any)
 
@@ -121,6 +124,8 @@ func New(d Deps) *Service {
 		devMode:        d.DevMode,
 		now:            d.Now,
 		logger:         d.Logger,
+
+		fakeRefreshDelay: 400 * time.Millisecond,
 
 		refreshJobs: make(map[string]*refreshJob),
 		running:     make(map[entity.Platform]string),
