@@ -93,9 +93,10 @@ const (
 	RunFailed   RunStatus = "failed"
 	RunCanceled RunStatus = "canceled"
 
-	// 以下两态只用于同步刷新的返回值，不写入 fetch_runs
-	RunSkipped RunStatus = "skipped" // 平台从未登录，本次不发起请求
-	RunBusy    RunStatus = "busy"    // 平台正被其他进程刷新
+	// 以下三态只用于刷新返回值，不写入 fetch_runs
+	RunSkipped     RunStatus = "skipped"      // 平台从未登录，本次不发起请求
+	RunBusy        RunStatus = "busy"         // 平台正被其他进程刷新
+	RunRateLimited RunStatus = "rate_limited" // 本平台触发频率限制，本次不发起请求
 )
 
 // IssueScope 标记问题影响的范围

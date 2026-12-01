@@ -243,6 +243,8 @@ func openWith(opts config.DataDirOptions, logFile string, console bool) (*Runtim
 		Logger:   lg,
 		Now:      time.Now,
 	})
+	// 启动时按保留策略清理旧刷新记录，清理失败只记 warning
+	svc.PruneRuns(ctx)
 
 	var once sync.Once
 	closeRuntime := func() {

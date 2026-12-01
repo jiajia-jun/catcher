@@ -142,6 +142,12 @@ type fakeRuns struct {
 	finished []entity.FetchRun
 	issues   []entity.FetchIssue
 	latest   map[entity.Platform]entity.FetchRun
+
+	recentErr   error
+	recentCalls int
+	pruneErr    error
+	pruneCalls  int
+	pruneKeep   int
 }
 
 func (f *fakeRuns) Create(_ context.Context, run *entity.FetchRun) error {
@@ -168,6 +174,31 @@ func (f *fakeRuns) LatestRuns(context.Context) (map[entity.Platform]entity.Fetch
 		return map[entity.Platform]entity.FetchRun{}, nil
 	}
 	return f.latest, nil
+}
+
+// RecentStarts 默认按 Create 的插入顺序倒序返回，模拟按 id 倒序
+func (f *fakeRuns) RecentStarts(_ context.Context, p entity.Platform, limit int) ([]time.Time, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.recentCalls++
+	if f.recentErr != nil {
+		return nil, f.recentErr
+	}
+	out := make([]time.Time, 0, limit)
+	for i := len(f.created) - 1; i >= 0 && len(out) < limit; i-- {
+		if f.created[i].Platform == p {
+			out = append(out, f.created[i].StartedAt)
+		}
+	}
+	return out, nil
+}
+
+func (f *fakeRuns) PruneRuns(_ context.Context, keepPerPlatform int) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.pruneCalls++
+	f.pruneKeep = keepPerPlatform
+	return f.pruneErr
 }
 func (f *fakeRuns) last() (entity.FetchRun, bool) {
 	f.mu.Lock()

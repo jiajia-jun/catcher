@@ -28,6 +28,8 @@ type PlatformResult struct {
 	Error    *ErrorEvent
 	// SkipReason 在 Status 为 skipped 时说明原因，目前只有 not_logged_in
 	SkipReason string
+	// RetryAfter 仅在 Status 为 rate_limited 时有效
+	RetryAfter time.Duration
 }
 
 type refreshJob struct {
@@ -135,10 +137,17 @@ func (s *Service) runRefreshJob(ctx context.Context, job *refreshJob) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			results[i] = s.refreshPlatform(ctx, job.id, p)
+			result := s.refreshPlatform(ctx, job.id, p)
+			// 假刷新保留一次刷新的时间感，取消时按 canceled 结束
+			if result.Status == entity.RunRateLimited && !s.waitFakeRefresh(ctx) {
+				result = PlatformResult{Platform: p, Status: entity.RunCanceled,
+					Error: &ErrorEvent{Code: "CANCELED", Message: entity.ErrCanceled.Error()}}
+			}
+			results[i] = result
 		}()
 	}
 	wg.Wait()
+	s.pruneAfterJob(results)
 
 	s.jobsMu.Lock()
 	for _, p := range job.platforms {
@@ -282,6 +291,16 @@ func (s *Service) refreshPlatform(ctx context.Context, jobID string, p entity.Pl
 				Scope: entity.ScopePlatform, Kind: entity.IssueAuth, Message: "读取会话失败，请重新登录",
 			}},
 			Error: &ErrorEvent{Code: "AUTH_EXPIRED", Message: entity.ErrAuthExpired.Error()}}
+	}
+
+	retryAfter, rateErr := s.rateLimitRetryAfter(ctx, p)
+	if rateErr != nil {
+		s.logger.Warn("读取刷新记录失败，本次刷新放行", "platform", p, "error", rateErr)
+		retryAfter = 0
+	}
+	if retryAfter > 0 {
+		s.logger.Info("刷新频率受限，返回本地数据", "platform", p, "retryAfter", retryAfter)
+		return PlatformResult{Platform: p, Status: entity.RunRateLimited, RetryAfter: retryAfter}
 	}
 
 	run := &entity.FetchRun{
