@@ -41,7 +41,7 @@ import (
 )
 
 // Version 是构建版本，预发布期间写死，后续改为 ldflags 注入
-const Version = "1.5.1"
+const Version = "1.6.0"
 
 // Entry 是首参决定的入口形态
 type Entry int
