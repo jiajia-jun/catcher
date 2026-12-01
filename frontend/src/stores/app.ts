@@ -94,6 +94,8 @@ export const useAppStore = defineStore('app', () => {
   const runningPlatforms = ref<string[]>([])
   const progressByPlatform = ref<Record<string, string>>({})
   const lastRefreshError = ref('')
+  // 记录在 RPC 返回前就已经结束的任务，交给 beginRefresh 消费
+  const finishedJobs = new Set<string>()
 
   const login = reactive<LoginState>({
     show: false,
@@ -177,11 +179,14 @@ export const useAppStore = defineStore('app', () => {
     window.addEventListener('focus', onWindowFocus)
 
     EventsOn('refresh.progress', (ev: RefreshProgressEvent) => {
+      // 已知当前任务后忽略其他并发任务的进度
+      if (refreshJobId.value && ev.jobId !== refreshJobId.value) return
       const text = ev.message || (ev.total > 0 ? `${ev.current}/${ev.total}` : ev.phase)
       progressByPlatform.value = { ...progressByPlatform.value, [ev.platform]: text }
     })
 
     EventsOn('refresh.finished', (ev: RefreshFinishedEvent) => {
+      if (refreshJobId.value && ev.jobId !== refreshJobId.value) return
       const next = { ...progressByPlatform.value }
       delete next[ev.platform]
       progressByPlatform.value = next
@@ -191,7 +196,18 @@ export const useAppStore = defineStore('app', () => {
       }
     })
 
-    EventsOn('refresh.all-finished', (_ev: RefreshAllFinishedEvent) => {
+    EventsOn('refresh.all-finished', (ev: RefreshAllFinishedEvent) => {
+      if (refreshJobId.value && ev.jobId !== refreshJobId.value) {
+        // 另一个并发任务结束，当前任务不受影响
+        finishedJobs.add(ev.jobId)
+        return
+      }
+      if (!refreshJobId.value) {
+        // 假刷新几乎瞬时结束，可能早于 RPC 返回到达
+        finishedJobs.add(ev.jobId)
+        void reloadAll()
+        return
+      }
       refreshing.value = false
       refreshJobId.value = ''
       runningPlatforms.value = []
@@ -414,6 +430,10 @@ export const useAppStore = defineStore('app', () => {
   async function beginRefresh(platforms?: string[]) {
     lastRefreshError.value = ''
     const res = await startRefresh(platforms)
+    if (res.jobId && finishedJobs.has(res.jobId)) {
+      finishedJobs.delete(res.jobId)
+      return res.alreadyRunning
+    }
     if (res.jobId) {
       refreshJobId.value = res.jobId
       refreshing.value = true

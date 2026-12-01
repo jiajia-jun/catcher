@@ -173,7 +173,7 @@ export interface RefreshErrorEvent {
 export interface RefreshFinishedEvent {
   jobId: string
   platform: string
-  status: 'success' | 'partial' | 'failed' | 'canceled'
+  status: 'success' | 'partial' | 'failed' | 'canceled' | 'rate_limited'
   counts: {
     coursesTotal: number
     coursesOk: number

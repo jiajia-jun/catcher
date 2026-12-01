@@ -43,15 +43,22 @@ const message = useMessage()
 // 提示栈由 composables/toasts 统一管理，子组件也能投递
 let offRefreshFinished: (() => void) | undefined
 
-function showSuccessToast(ev: RefreshFinishedEvent) {
-  if (ev.status !== 'success') return
+function onRefreshFinished(ev: RefreshFinishedEvent) {
+  if (store.refreshJobId && ev.jobId !== store.refreshJobId) return
   const name = platformNames[ev.platform] ?? ev.platform
-  enqueueToast({
-    title: `${name}抓取成功`,
-    content: ev.counts.itemsUpserted > 0
-      ? `课程 ${ev.counts.coursesOk}/${ev.counts.coursesTotal} 门，更新 ${ev.counts.itemsUpserted} 条作业`
-      : `课程 ${ev.counts.coursesOk}/${ev.counts.coursesTotal} 门，当前学期没有作业`,
-  })
+  if (ev.status === 'success') {
+    enqueueToast({
+      title: `${name}抓取成功`,
+      content: ev.counts.itemsUpserted > 0
+        ? `课程 ${ev.counts.coursesOk}/${ev.counts.coursesTotal} 门，更新 ${ev.counts.itemsUpserted} 条作业`
+        : `课程 ${ev.counts.coursesOk}/${ev.counts.coursesTotal} 门，当前学期没有作业`,
+    })
+    return
+  }
+  // 假刷新的提示保持中性，不暴露限流
+  if (ev.status === 'rate_limited') {
+    enqueueToast({ title: `${name}已是最新`, content: '数据未变化' })
+  }
 }
 
 const showSettings = ref(false)
@@ -337,7 +344,7 @@ function onWheel(e: WheelEvent) {
 onMounted(() => {
   void store.init()
   // 右下角提示由 Wails 事件直接驱动
-  offRefreshFinished = EventsOn('refresh.finished', showSuccessToast)
+  offRefreshFinished = EventsOn('refresh.finished', onRefreshFinished)
 })
 
 onBeforeUnmount(() => {
