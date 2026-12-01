@@ -63,11 +63,11 @@ stdout 只放 JSON，`help` 是唯一例外；装配阶段失败（数据目录�
 | 退出码 | 含义 |
 | --- | --- |
 | 0 | 成功，含空结果、`partial`、`skipped` |
-| 1 | 失败：网络、解析、业务、超时、取消、存储错误 |
+| 1 | 失败：网络、解析、业务、超时、取消、存储错误、刷新限流 |
 | 2 | 用法错误 |
 | 3 | 有平台需要重新登录 |
 
-优先级为 `3 > 1 > 0`；一次刷新里既有登录失效又有网络失败时退出 3，具体看 `data.platforms[]`
+优先级为 `3 > 1 > 0`；一次刷新里既有登录失效又有网络失败时退出 3，具体看 `data.platforms[]`。刷新限流同样退出 1，未登录平台保持 `skipped` 退出 0
 
 ---
 
@@ -124,6 +124,7 @@ Catcher.exe refresh [--platform <平台[,平台]>] [--timeout <时长>] [--verbo
 
 - 不传 `--platform` 时使用 `catcher.yaml` 的 `ui.enabled_platforms`
 - 从未登录的平台标 `skipped`，不发起请求，不计失败
+- 每个平台 60 秒内最多 6 次真实抓取，桌面版与命令行共用同一份额度；超出时该平台标 `rate_limited`，不发起请求并带 `retryAfterSeconds`，按失败处理
 - 登录过但失效时该平台失败，整体退出 3
 - 同一平台正被其他进程刷新时标 `busy`，按失败处理
 - `--timeout` 是整个命令的总时限，默认 10 分钟，`0` 表示不限
@@ -165,7 +166,9 @@ Catcher.exe refresh [--platform <平台[,平台]>] [--timeout <时长>] [--verbo
 }
 ```
 
-失败时 `ok=false`，`error.code` 取首个失败平台的错误码，`data` 仍然完整返回；`status` 取值：`success`、`partial`、`failed`、`canceled`、`skipped`、`busy`
+失败时 `ok=false`，`error.code` 取首个失败平台的错误码，`data` 仍然完整返回；`status` 取值：`success`、`partial`、`failed`、`canceled`、`skipped`、`busy`、`rate_limited`
+
+有平台受限时顶层 `error.code` 为 `RATE_LIMITED`，受限平台的 `retryAfterSeconds` 是距离下一次可刷新的秒数（最小 1），按该时间等待后再刷新，不要立即循环重试
 
 ### list
 

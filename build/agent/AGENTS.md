@@ -34,6 +34,8 @@ Catcher.exe refresh [--platform chaoxing,yuketang] [--timeout 10m]
 
 - 不传 `--platform` 时刷新「参与刷新」勾选的平台
 - 同步等待，默认总时限 10 分钟，子进程超时要大于它
+- 每个平台 60 秒内最多 6 次真实抓取，桌面版与命令行共用同一份额度
+- 超出额度时该平台返回 `rate_limited` 与 `retryAfterSeconds`，顶层 `error.code` 为 `RATE_LIMITED`，退出码 1；按等待时间重试，不要立即循环刷新
 - 从未登录的平台返回 `skipped`，不是失败
 - 退出码 3 表示有平台登录失效
 
