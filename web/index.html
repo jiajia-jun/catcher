@@ -1,3 +1,4 @@
+<!--你怎么跑这里来了-->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark">
 <head>
@@ -11,6 +12,9 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0d1117" id="meta-theme-color">
   <link rel="canonical" href="https://catcher.jiajiajun.top/">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./favicon-192.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="manifest" href="./site.webmanifest">
@@ -62,7 +66,7 @@
         "alternateName": "Catcher 作业聚合工具",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Windows 10, Windows 11 (x64, ARM64)",
-        "softwareVersion": "1.5.1",
+        "softwareVersion": "1.6.0",
         "url": "https://catcher.jiajiajun.top/",
         "downloadUrl": "https://github.com/jiajia-jun/catcher/releases/latest",
         "sameAs": [
@@ -90,6 +94,11 @@
             "@type": "Person",
             "name": "zlx",
             "url": "https://github.com/zlx0613"
+          },
+          {
+            "@type": "Person",
+            "name": "无途",
+            "url": "https://github.com/wutu019"
           }
         ]
       },
@@ -161,7 +170,7 @@
         <span class="brand-wordmark">
           <span class="brand-title-row">
             <span class="brand-title">CATCHER</span>
-            <span class="version-pill">v1.5.1</span>
+            <span class="version-pill">v1.6.0</span>
           </span>
           <span class="brand-sub">catch your work</span>
         </span>
@@ -264,7 +273,7 @@
         <div class="hero-copy">
           <div class="hero-badges reveal">
             <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span>v1.5.1 最新版 · Apache-2.0 永久开源 · Windows 10/11 (x64 &amp; ARM64)</span>
+            <span>v1.6.0 最新版 · Apache-2.0 永久开源 · Windows 10/11 (x64 &amp; ARM64)</span>
           </div>
 
           <h1 class="hero-title reveal" style="--reveal-delay: 60ms">
@@ -285,7 +294,7 @@
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              下载 Windows 版 (v1.5.1)
+              下载 Windows 版 (v1.6.0)
             </a>
             <a
               href="https://github.com/jiajia-jun/catcher"
@@ -333,8 +342,7 @@
                 <span class="placeholder-badge">VIDEO PLACEHOLDER · 空白预留</span>
                 <p class="placeholder-title">软件实机演示视频占位区</p>
                 <p class="placeholder-desc">
-                  此处留白用于放置 Catcher 实机操作演示视频（MP4 / WebM，建议 1920×1080 或 1920×1200）。
-                  建议展示「勾选平台 → 并发刷新进度 → 课程搜索筛选 → 点击标题直达提交页」完整流程
+                  此处留白用于放置 Catcher 实机操作演示视频（MP4 / WebM，建议 1920×1080 或 1920×1200）
                 </p>
                 <span class="placeholder-path">预留文件路径：web/assets/hero-demo.mp4（支持亮/暗主题双封面 poster）</span>
               </div>
@@ -407,7 +415,7 @@
             </div>
             <div class="platform-login">
               <span>登录方式</span>
-              扫描二维码
+              雨课堂 / 微信扫码登录
             </div>
             <p class="platform-note">
               支持基础作业抓取与跳转，部分作业类型尚未覆盖全，少数账号或题目可能出现无法跳转的情况
@@ -438,7 +446,7 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="section-eyebrow">三步上手</div>
-          <h2 class="section-title">从绑定登录到直达作答，顺着一条线完成</h2>
+          <h2 class="section-title">从绑定登录到作答界面，顺着一条线完成</h2>
         </div>
 
         <div class="workflow-wrap" id="workflow-wrap">
@@ -453,11 +461,11 @@
               <div class="step-kicker">STEP 01 · 绑定平台</div>
               <h3 class="step-title">扫码或导入会话，安全绑定你的课程账号</h3>
               <p class="step-desc">
-                无需在软件里暴露多套复杂配置。依据平台特性提供原生扫码、账号密码或浏览器 Session 导入弹窗，等待扫码时还能一键「换一张」二维码
+                无需多套复杂配置，依据平台特性扫码、账号密码或浏览器 Session 导入弹窗即可，且所有的账号数据均加密存储在本地
               </p>
               <ul class="step-points">
                 <li>学习通支持二维码与手机号 + 密码双通道登录</li>
-                <li>雨课堂支持扫码，批改网与 FiF 口语支持微信扫码</li>
+                <li>雨课堂支持微信 / 雨课堂扫码，批改网与 FiF 口语微信扫码登录即可</li>
                 <li>学在重邮粘贴浏览器 Session 即可快速接入</li>
               </ul>
             </div>
@@ -472,7 +480,6 @@
                 </div>
                 <span class="placeholder-badge">IMAGE PLACEHOLDER 01 · 空白预留</span>
                 <p class="placeholder-title">界面截图占位 01：扫码绑定与会话导入弹窗</p>
-                <p class="placeholder-desc">建议放置「LoginModal 扫码/导入弹窗」实机截图（1200×800 WebP/PNG）</p>
                 <span class="placeholder-path">web/assets/step-login.webp</span>
               </div>
             </div>
@@ -483,7 +490,7 @@
             <div class="step-node" aria-hidden="true">02</div>
             <div>
               <div class="step-kicker">STEP 02 · 并发抓取</div>
-              <h3 class="step-title">勾选需要刷新的平台，实时掌握抓取进度</h3>
+              <h3 class="step-title">勾选所需平台，实时掌握抓取进度</h3>
               <p class="step-desc">
                 顶部平台概览卡单行排列，鼠标悬停即可用滚轮横向切换。勾选参与「刷新已勾选」的平台并自动记入配置，也能针对单个平台随时刷新或取消
               </p>
@@ -504,7 +511,6 @@
                 </div>
                 <span class="placeholder-badge">IMAGE PLACEHOLDER 02 · 空白预留</span>
                 <p class="placeholder-title">界面截图占位 02：平台概览卡与并发刷新进度</p>
-                <p class="placeholder-desc">建议放置「单行平台卡 + 刷新进度提示 + 统计栏」实机截图（1440×900 WebP/PNG）</p>
                 <span class="placeholder-path">web/assets/step-refresh.webp</span>
               </div>
             </div>
@@ -515,9 +521,9 @@
             <div class="step-node" aria-hidden="true">03</div>
             <div>
               <div class="step-kicker">STEP 03 · 筛选与直达</div>
-              <h3 class="step-title">一表看清截止时间，点击标题跳转或手动标记</h3>
+              <h3 class="step-title">一表看清截止时间，点击标题即可跳转或手动标记</h3>
               <p class="step-desc">
-                所有作业汇总到同一张高可读性表格，明确标注截止时间及时间来源。按课程/标题搜索、点选平台卡快速过滤，并随时开关「只看本学期」与「显示已提交」
+                所有作业汇总到同一张表格，每条作业会标注截止时间及时间来源。按课程/标题搜索、点选平台卡快速过滤，并随时开关「只看本学期」与「显示已提交」
               </p>
               <ul class="step-points">
                 <li>点击作业标题调用系统默认浏览器直达提交页或课程作业列表</li>
@@ -536,7 +542,6 @@
                 </div>
                 <span class="placeholder-badge">IMAGE PLACEHOLDER 03 · 空白预留</span>
                 <p class="placeholder-title">界面截图占位 03：作业总表、手动标记菜单与撤销提示</p>
-                <p class="placeholder-desc">建议放置「主作业表格 + 状态下拉标记 + 右下角 Toast」实机截图（1440×900 WebP/PNG）</p>
                 <span class="placeholder-path">web/assets/step-table.webp</span>
               </div>
             </div>
@@ -552,7 +557,7 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="section-eyebrow">克制但趁手</div>
-          <h2 class="section-title">Catcher旨在解决真实作业分散的痛点</h2>
+          <h2 class="section-title">Catcher旨在解决作业分散的真实痛点</h2>
           <p class="section-desc">
             没有花哨的云端账号与繁琐菜单，每一项能力都服务于「更快发现未交作业、准确判断紧急程度」
           </p>
@@ -580,7 +585,7 @@
                   <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
                 </svg>
               </div>
-              <h3 class="bento-title">手动标记状态与 3 秒内撤销</h3>
+              <h3 class="bento-title">手动标记状态</h3>
             </div>
             <p class="bento-desc">
               支持点击状态标签手动标记「已提交/未提交」，保留平台原始值并支持随时恢复
@@ -591,14 +596,13 @@
             <div class="bento-head">
               <div class="bento-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                  <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
                 </svg>
               </div>
-              <h3 class="bento-title">显式报错，拒绝静默</h3>
+              <h3 class="bento-title">本地化、离线可读、失败显式</h3>
             </div>
             <p class="bento-desc">
-              Catcher秉持本地优先的可靠性原则：登录态失效、网络超时或接口异常会明确提示并在卡片展示原因，绝不把抓取失败伪装成「今天没作业」
+              作业与状态全部保存在本地，断网也能查看已抓取的截止时间与课程清单；登录态失效、网络超时或接口异常会明确提示并在卡片展示原因
             </p>
           </article>
 
@@ -620,13 +624,13 @@
             <div class="bento-head">
               <div class="bento-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                  <polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>
                 </svg>
               </div>
-              <h3 class="bento-title">离线可读的作业数据</h3>
+              <h3 class="bento-title">命令行入口，Agent 可直接调用</h3>
             </div>
             <p class="bento-desc">
-              全部历史作业与状态保存在本地。即便处于断网环境，依然可以随时打开软件查看已抓到的截止时间与课程清单
+              提供 refresh、list、status、mark 等子命令，便于脚本与 Agent 调用，制定专属于你自己的计划，且与桌面版共用数据目录
             </p>
           </article>
 
@@ -654,9 +658,10 @@
       <div class="container">
         <div class="section-header reveal">
           <div class="section-eyebrow">安全与隐私底线</div>
-          <h2 class="section-title">本地化 × 无三方：你的凭据与作业只属于这台电脑</h2>
+          <h2 class="section-title">本地化 × 无三方：<br>你的凭据与作业只属于这台电脑</h2>
           <p class="section-desc">
-            Catcher 在立项之初就定下两条不可妥协的工程底线——评审每一行代码改动都按这两条把关
+            Catcher 在立项之初就定下两条不可妥协的工程底线——评审每一行代码改动都按这两条把关<br>
+            我们坚决维护数据隐私
           </p>
         </div>
 
@@ -718,7 +723,7 @@
     <section id="download">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-eyebrow">获取 Catcher v1.5.1</div>
+          <div class="section-eyebrow">获取 Catcher v1.6.0</div>
           <h2 class="section-title">下载 Windows 客户端，免管理员权限即可安装</h2>
           <p class="section-desc">
             支持 Windows 10 / 11（x64 与 ARM64）。需要 WebView2 Runtime：安装器会自动检测并处理，便携版要求系统已安装（Windows 11 默认自带）
@@ -743,7 +748,7 @@
                 <h3>Windows 安装版</h3>
                 <span class="arch-tag rec">推荐 · x64</span>
               </div>
-              <div class="download-file">Catcher-1.5.1-amd64-installer.exe</div>
+              <div class="download-file">Catcher-1.6.0-amd64-installer.exe</div>
               <p class="download-desc">
                 默认安装到当前用户目录，<strong>无需管理员权限</strong>；支持安装时选择 D:、E: 等任意当前用户可写的本地磁盘目录，并自动引导 WebView2
               </p>
@@ -824,7 +829,7 @@
           </details>
 
           <details class="faq-item">
-            <summary>当前版本（v1.5.1）有哪些已知限制？</summary>
+            <summary>当前版本（v1.6.0）有哪些已知限制？</summary>
             <div class="faq-body">
               <ul>
                 <li><strong>设置页面部分选项只读：</strong>日志级别、主题等配置位于 <code>data/catcher.yaml</code>，修改后需重启生效；界面目前直接支持修改各平台是否参与刷新</li>
@@ -848,7 +853,7 @@
           <div class="section-eyebrow">Open Source Community</div>
           <h2 class="section-title">Contributors</h2>
           <p class="section-desc">
-            感谢每一位参与架构设计、接口抓包整理、代码实现与提出好想法的贡献者。按仓库《贡献指南》约定，被采纳的方案与思路同样会在发布提交中获得署名致谢
+            感谢每一位参与架构设计、接口抓包整理、代码实现与提出好想法的贡献者<br>按仓库《贡献指南》约定，被采纳的方案与思路同样会在发布提交中获得署名致谢
           </p>
         </div>
 
@@ -856,7 +861,10 @@
           <article class="contributor-card reveal" style="--reveal-delay: 0ms">
             <div>
               <div class="contributor-head">
-                <div class="avatar-badge" style="background: linear-gradient(135deg, #4c6ef5, #3b5bdb)" aria-hidden="true">SH</div>
+                <div class="avatar-badge" style="background: linear-gradient(135deg, #4c6ef5, #3b5bdb)" aria-hidden="true">
+                  <img src="https://github.com/jiajia-jun.png?size=160" alt="" width="42" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                  <span>SH</span>
+                </div>
                 <div>
                   <h3 class="contributor-name">
                     SheckHall
@@ -866,7 +874,7 @@
                 </div>
               </div>
               <p class="contributor-bio">
-                项目发起人与主要维护者，负责各教学平台抓包分析与接口文档编写、多平台适配器与 DPAPI 凭据加密实现，以及 Wails 桌面端功能开发
+                项目发起人与主要维护者，负责各教学平台抓包分析、接口测试与接口文档编写、多平台适配器与 DPAPI 凭据加密实现，以及 Wails 桌面端功能开发
               </p>
             </div>
             <a
@@ -882,7 +890,10 @@
           <article class="contributor-card reveal" style="--reveal-delay: 70ms">
             <div>
               <div class="contributor-head">
-                <div class="avatar-badge" style="background: linear-gradient(135deg, #18a058, #0a756b)" aria-hidden="true">MF</div>
+                <div class="avatar-badge" style="background: linear-gradient(135deg, #18a058, #0a756b)" aria-hidden="true">
+                  <img src="https://github.com/mife-user.png?size=160" alt="" width="42" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                  <span>MF</span>
+                </div>
                 <div>
                   <h3 class="contributor-name">
                     mife
@@ -892,7 +903,7 @@
                 </div>
               </div>
               <p class="contributor-bio">
-                核心贡献者，负责 Catcher 总体分层架构设计、CI/CD 自动化测试与发版流水线建设，以及工程规范与双语文档共建
+                核心贡献者与维护者，负责 Catcher 总体分层架构设计、CI/CD 自动化测试与发版流水线建设，参与技术方案讨论，以及工程规范与双语文档共建
               </p>
             </div>
             <a
@@ -908,7 +919,10 @@
           <article class="contributor-card reveal" style="--reveal-delay: 140ms">
             <div>
               <div class="contributor-head">
-                <div class="avatar-badge" style="background: linear-gradient(135deg, #722ed1, #531dab)" aria-hidden="true">ZL</div>
+                <div class="avatar-badge" style="background: linear-gradient(135deg, #722ed1, #531dab)" aria-hidden="true">
+                  <img src="https://github.com/zlx0613.png?size=160" alt="" width="42" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                  <span>ZL</span>
+                </div>
                 <div>
                   <h3 class="contributor-name">
                     zlx
@@ -931,7 +945,36 @@
             </a>
           </article>
 
-          <article class="contributor-card is-invite reveal" style="--reveal-delay: 210ms">
+          <article class="contributor-card reveal" style="--reveal-delay: 210ms">
+            <div>
+              <div class="contributor-head">
+                <div class="avatar-badge" style="background: linear-gradient(135deg, #fa8c16, #d46b08)" aria-hidden="true">
+                  <img src="https://github.com/wutu019.png?size=160" alt="" width="42" height="42" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">
+                  <span>WT</span>
+                </div>
+                <div>
+                  <h3 class="contributor-name">
+                    无途
+                    <span class="role-tag">Contributor</span>
+                  </h3>
+                  <div class="contributor-handle">@wutu019</div>
+                </div>
+              </div>
+              <p class="contributor-bio">
+                社区贡献者，在 v1.6.0 CLI入口与Agent调用功能的开发中提供了关键想法和详细方案，并参与后续的方案共建
+              </p>
+            </div>
+            <a
+              href="https://github.com/wutu019"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contributor-link"
+            >
+              github.com/wutu019 →
+            </a>
+          </article>
+
+          <article class="contributor-card is-invite reveal" style="--reveal-delay: 280ms">
             <div>
               <div class="contributor-head">
                 <div class="avatar-badge" style="background: linear-gradient(135deg, #64748b, #475569)" aria-hidden="true">+</div>
@@ -1018,7 +1061,7 @@
         <div class="footer-legal-row">
           <span>Copyright &copy; 2026 SheckHall &amp; mife · Licensed under Apache-2.0</span>
           <span class="footer-legal-links">
-            <span>部署域名：catcher.jiajiajun.top</span>
+            <span>部署域名：catcher.jiajiajun.top</span><br>
             <a class="beian-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2026052017号</a>
             <a class="beian-link" href="https://beian.mps.gov.cn/#/query/webSearch?code=43052202000167" target="_blank" rel="noopener noreferrer">
               <img class="beian-icon" src="./beian.png" alt="公安备案图标" width="14" height="16">

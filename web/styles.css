@@ -1445,6 +1445,15 @@ section {
   border-style: dashed;
   border-color: var(--border-dashed);
   background: var(--bg-placeholder);
+  /* 邀请卡独占一行，与四位贡献者卡片区分 */
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 901px) {
+  .contributor-card.is-invite {
+    flex-direction: row;
+    align-items: center;
+  }
 }
 
 .contributor-head {
@@ -1454,6 +1463,8 @@ section {
 }
 
 .avatar-badge {
+  position: relative;
+  overflow: hidden;
   width: 42px;
   height: 42px;
   border-radius: 12px;
@@ -1463,6 +1474,16 @@ section {
   font-size: 15px;
   color: #ffffff;
   flex-shrink: 0;
+}
+
+/* GitHub 头像覆盖在首字母之上，加载失败时移除 img 即回落到首字母 */
+.avatar-badge img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
 .contributor-name {
