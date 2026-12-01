@@ -759,6 +759,61 @@ func TestRefreshCanceled(t *testing.T) {
 	}
 }
 
+// 每个平台结束后立即发送 refresh.finished，不等待其他平台
+func TestRefreshEmitsFinishedPerPlatform(t *testing.T) {
+	h := newHarness(t)
+	slow := &fakeFetcher{blockOn: make(chan struct{}), startedCh: make(chan struct{}, 1)}
+	h.svc.fetchers[entity.PlatformChaoxing] = slow
+
+	start, err := h.svc.StartRefresh(context.Background(),
+		[]entity.Platform{entity.PlatformYuketang, entity.PlatformChaoxing})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	deadline := time.After(3 * time.Second)
+waiting:
+	for {
+		select {
+		case name := <-h.events:
+			var payload any
+			select {
+			case payload = <-h.eventBody:
+			case <-deadline:
+				t.Fatal("等待刷新事件超时")
+			}
+			if name == "refresh.all-finished" {
+				t.Fatal("另一个平台未结束时不应发送 refresh.all-finished")
+			}
+			if name != "refresh.finished" {
+				continue
+			}
+			ev, ok := payload.(FinishedEvent)
+			if !ok {
+				t.Fatalf("结束事件类型异常: %T", payload)
+			}
+			if ev.Platform == string(entity.PlatformYuketang) {
+				break waiting
+			}
+		case <-deadline:
+			t.Fatal("等待雨课堂结束事件超时")
+		}
+	}
+	// 慢平台此时仍在抓取，取消后统一收尾
+	select {
+	case <-slow.startedCh:
+	case <-time.After(2 * time.Second):
+		t.Fatal("学习通抓取未启动")
+	}
+	if err := h.svc.CancelRefresh(start.JobID); err != nil {
+		t.Fatal(err)
+	}
+	statuses := h.waitFinishedStatuses(t)
+	if statuses[string(entity.PlatformYuketang)] != string(entity.RunSuccess) {
+		t.Fatalf("雨课堂状态 = %s, want success", statuses[string(entity.PlatformYuketang)])
+	}
+}
+
 func TestRefreshAllSkipsUnimplementedPlatforms(t *testing.T) {
 	h := newHarness(t)
 

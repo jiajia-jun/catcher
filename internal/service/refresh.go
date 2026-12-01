@@ -144,6 +144,8 @@ func (s *Service) runRefreshJob(ctx context.Context, job *refreshJob) {
 					Error: &ErrorEvent{Code: "CANCELED", Message: entity.ErrCanceled.Error()}}
 			}
 			results[i] = result
+			// 每个平台结束后立即通知界面，不等待其他平台
+			s.emitRefreshFinished(job.id, result)
 		}()
 	}
 	wg.Wait()
@@ -161,7 +163,6 @@ func (s *Service) runRefreshJob(ctx context.Context, job *refreshJob) {
 	statuses := make(map[string]string, len(results))
 	for _, result := range results {
 		statuses[string(result.Platform)] = string(result.Status)
-		s.emitRefreshFinished(job.id, result)
 	}
 
 	job.cancel()
