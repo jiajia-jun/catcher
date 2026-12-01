@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"os"
 	"os/signal"
 	"sync/atomic"
@@ -32,12 +33,13 @@ type refreshIssue struct {
 type refreshPlatform struct {
 	Platform    string         `json:"platform"`
 	DisplayName string         `json:"displayName"`
-	Status      string         `json:"status"`
-	SkipReason  string         `json:"skipReason,omitempty"`
-	RunID       int64          `json:"runId,omitempty"`
-	Counts      *refreshCounts `json:"counts,omitempty"`
-	Issues      []refreshIssue `json:"issues"`
-	Error       *ErrorBody     `json:"error,omitempty"`
+	Status            string         `json:"status"`
+	SkipReason        string         `json:"skipReason,omitempty"`
+	RetryAfterSeconds int            `json:"retryAfterSeconds,omitempty"`
+	RunID             int64          `json:"runId,omitempty"`
+	Counts            *refreshCounts `json:"counts,omitempty"`
+	Issues            []refreshIssue `json:"issues"`
+	Error             *ErrorBody     `json:"error,omitempty"`
 }
 
 type refreshData struct {
@@ -107,6 +109,7 @@ func runRefresh(deps Deps, args []string) int {
 	var firstErr *service.ErrorEvent
 	hasAuth := false
 	hasFailure := false
+	hasRateLimited := false
 	for _, result := range results {
 		view := refreshPlatform{
 			Platform:    string(result.Platform),
@@ -114,6 +117,14 @@ func runRefresh(deps Deps, args []string) int {
 			Status:      string(result.Status),
 			SkipReason:  result.SkipReason,
 			Issues:      make([]refreshIssue, 0, len(result.Issues)),
+		}
+		if result.Status == entity.RunRateLimited {
+			seconds := int(math.Ceil(result.RetryAfter.Seconds()))
+			if seconds < 1 {
+				seconds = 1
+			}
+			view.RetryAfterSeconds = seconds
+			hasRateLimited = true
 		}
 		if result.Run.ID > 0 {
 			view.RunID = result.Run.ID
@@ -165,6 +176,9 @@ func runRefresh(deps Deps, args []string) int {
 	case hasFailure || firstErr != nil:
 		exit = ExitFailure
 		overall = errorBodyOf(firstErr)
+	case hasRateLimited:
+		exit = ExitFailure
+		overall = &ErrorBody{Code: "RATE_LIMITED", Message: service.RateLimitMessage}
 	}
 
 	env := Envelope{OK: exit == ExitOK, Data: data}
