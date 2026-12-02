@@ -80,7 +80,7 @@ export namespace dto {
 	    title: string;
 	    status: string;
 	    platformStatus: string;
-	    manualStatus?: string;
+	    manualStatus: string;
 	    manualStatusAt?: string;
 	    phase: string;
 	    deadlineAt?: string;
