@@ -63,16 +63,52 @@ type classroomLogsResp struct {
 
 // activity 的 ID / 时间也用 num；content 只有部分 type 才有
 type activity struct {
-	ID         num              `json:"id"`
-	Type       int              `json:"type"`
-	Title      string           `json:"title"`
-	CreateTime num              `json:"create_time"`
-	Content    *activityContent `json:"content"`
+	ID           num              `json:"id"`
+	Type         int              `json:"type"`
+	Title        string           `json:"title"`
+	CreateTime   num              `json:"create_time"`
+	CoursewareID num              `json:"courseware_id"`
+	Content      *activityContent `json:"content"`
 }
 
 type activityContent struct {
 	ScoreD num `json:"score_d"`
 	LeafID num `json:"leaf_id"`
+}
+
+// courseDetailResp 只取章节树需要的 course_sign
+type courseDetailResp struct {
+	Op      string `json:"op"`
+	Success *bool  `json:"success"`
+	Msg     string `json:"msg"`
+	Data    struct {
+		CourseSign string `json:"course_sign"`
+	} `json:"data"`
+}
+
+// chapterResp 是章节树，考试叶子带截止时间与跳转需要的 id
+type chapterResp struct {
+	Op      string `json:"op"`
+	Success *bool  `json:"success"`
+	Msg     string `json:"msg"`
+	Data    struct {
+		CourseChapter []chapterGroup `json:"course_chapter"`
+	} `json:"data"`
+}
+
+type chapterGroup struct {
+	ID              num           `json:"id"`
+	Name            string        `json:"name"`
+	SectionLeafList []chapterLeaf `json:"section_leaf_list"`
+}
+
+type chapterLeaf struct {
+	ID            num    `json:"id"`
+	ChapterID     num    `json:"chapter_id"`
+	Name          string `json:"name"`
+	LeafType      num    `json:"leaf_type"`
+	ScoreDeadline num    `json:"score_deadline"`
+	IsShow        bool   `json:"is_show"`
 }
 
 // num 承接作业列表里的数字字段
