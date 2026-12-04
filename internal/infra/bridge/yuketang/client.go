@@ -88,6 +88,28 @@ func (c *Client) get(ctx context.Context, path, sessionID string) (*sender.Respo
 	return resp, nil
 }
 
+// getWithHeaders 在 get 的基础上追加平台要求的请求头
+func (c *Client) getWithHeaders(ctx context.Context, path, sessionID string, headers map[string]string) (*sender.Response, error) {
+	req := &sender.Request{
+		Method: http.MethodGet,
+		URL:    c.baseURL + path,
+		Header: map[string]string{
+			"Accept": "application/json, text/plain, */*",
+		},
+	}
+	for k, v := range headers {
+		req.Header[k] = v
+	}
+	if sessionID != "" {
+		req.Header["Cookie"] = "sessionid=" + sessionID
+	}
+	resp, err := c.http.Do(ctx, req)
+	if err != nil {
+		return resp, classifySendError(err)
+	}
+	return resp, nil
+}
+
 // postJSON 发送 JSON body，contentType 由调用方指定
 // 换会话接口的 body 是 JSON，Content-Type 声明为 form-urlencoded
 func (c *Client) postJSON(ctx context.Context, path, contentType string, body []byte, timeout time.Duration) (*sender.Response, error) {

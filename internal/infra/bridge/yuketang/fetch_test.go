@@ -412,7 +412,7 @@ func TestFetchUnknownTypeWithContentWarns(t *testing.T) {
 func TestFetchType15IsKnownTask(t *testing.T) {
 	logs := `{"success":true,"data":{"now_time":1792563600,"activities":[[
 		{"id":8,"type":15,"title":"衔接课视频学习","create_time":1787889149,
-		 "content":{"score_d":1801411199000,"sku_id":12915963,"c_n":1}}]]}}`
+		 "content":{"score_d":1801000000000,"sku_id":12915963,"c_n":1}}]]}}`
 	client := newTestClient(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case learningListPath:
@@ -564,5 +564,174 @@ func TestCurrentSemesterBoundaries(t *testing.T) {
 		if got := currentSemester(c.at).Key(); got != c.want {
 			t.Errorf("%s -> %s, want %s", c.at.Format("2006-01-02"), got, c.want)
 		}
+	}
+}
+
+// 考试活动不带 content，旧实现会静默丢弃
+func TestParseClassroomLogsKeepsExamWithoutContent(t *testing.T) {
+	raw := `{"success":true,"data":{"now_time":1790000000,"activities":[[
+		{"id":900000000001,"type":5,"title":"某门课程平时测验","create_time":1790000000,
+		 "courseware_id":"5000001"}]]}}`
+	var logs classroomLogsResp
+	if err := json.Unmarshal([]byte(raw), &logs); err != nil {
+		t.Fatal(err)
+	}
+	item := courseItem{CourseID: json.Number("1000001"), ClassroomID: json.Number("20000001")}
+
+	_, assignments, warnings, ok := parseClassroomLogs("https://changjiang.yuketang.cn", item, &logs)
+	if !ok {
+		t.Fatal("考试活动解析不应判为失败")
+	}
+	if len(warnings) != 0 {
+		t.Fatalf("考试不应产生警告: %#v", warnings)
+	}
+	if len(assignments) != 1 {
+		t.Fatalf("考试应落库，实际 %d 条", len(assignments))
+	}
+	a := assignments[0]
+	if a.Title != "某门课程平时测验" || a.ExternalID != "900000000001" {
+		t.Fatalf("作业 = %#v", a)
+	}
+	if a.Status != entity.StatusUnknown {
+		t.Fatalf("考试状态必须是 unknown，实际 %s", a.Status)
+	}
+	if a.Deadline != nil || a.DeadlineSource != entity.DeadlineUnknown {
+		t.Fatalf("章节树之前截止时间应为未知: %v %s", a.Deadline, a.DeadlineSource)
+	}
+	want := "https://changjiang.yuketang.cn/v/index/course/normalcourse/examcover/20000001/5000001?is_chapter=1"
+	if a.DetailURL != want {
+		t.Fatalf("详情地址 = %q, want %q", a.DetailURL, want)
+	}
+	if a.DedupKey != entity.YuketangDedupKey("1000001", "20000001", "900000000001") {
+		t.Fatalf("dedup = %s", a.DedupKey)
+	}
+}
+
+func TestFetchEnrichesExamFromChapter(t *testing.T) {
+	learning := `{"data":[{"course_id":1000001,"classroom_id":20000001,
+		"course_name":"课程","classroom_name":"2026秋-课程-1班","university_id":1001}]}`
+	logs := `{"success":true,"data":{"now_time":1790000000,"activities":[[
+		{"id":900000000001,"type":5,"title":"某门课程平时测验",
+		 "create_time":1790000000,"courseware_id":"5000001"}]]}}`
+	detail := `{"success":true,"data":{"course_sign":"sign123"}}`
+	chapter := `{"success":true,"data":{"course_chapter":[{"id":6000001,"name":"示例章节",
+		"section_leaf_list":[
+			{"name":"某次授课","leaf_type":8,"id":5000003,"chapter_id":6000001,"score_deadline":1801000000000,"is_show":true},
+			{"name":"某门课程平时测验","leaf_type":5,"id":5000002,"chapter_id":6000001,"score_deadline":1800000000000,"is_show":true}
+		]}]}}`
+
+	var chapterQuery string
+	var chapterHeaders http.Header
+	client := newTestClient(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case learningListPath:
+			_, _ = io.WriteString(w, learning)
+		case classroomLogsPath:
+			_, _ = io.WriteString(w, logs)
+		case classroomPath + "20000001":
+			if got := r.URL.Query().Get("role"); got != "5" {
+				t.Errorf("role = %q", got)
+			}
+			_, _ = io.WriteString(w, detail)
+		case chapterPath:
+			chapterQuery = r.URL.RawQuery
+			chapterHeaders = r.Header.Clone()
+			_, _ = io.WriteString(w, chapter)
+		default:
+			http.NotFound(w, r)
+		}
+	}), 0)
+
+	now := time.Date(2026, 11, 20, 12, 0, 0, 0, time.UTC)
+	result, err := client.Fetch(context.Background(), entity.Account{}, testSession(t, "sid-1"),
+		entity.FetchOptions{Now: func() time.Time { return now }}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(result.Assignments) != 1 {
+		t.Fatalf("考试 = %d 条", len(result.Assignments))
+	}
+	a := result.Assignments[0]
+	if a.Deadline == nil || !a.Deadline.Equal(time.UnixMilli(1800000000000).UTC()) {
+		t.Fatalf("截止时间 = %v", a.Deadline)
+	}
+	if a.DeadlineSource != entity.DeadlinePlatformExact || a.DeadlineRaw != "1800000000000" {
+		t.Fatalf("截止时间来源 = %s %q", a.DeadlineSource, a.DeadlineRaw)
+	}
+	want := client.baseURL + "/ai-workspace/lms-graph/20000001/quiz/5000002?node_id=6000001&is_chapter=1"
+	if a.DetailURL != want {
+		t.Fatalf("详情地址 = %q, want %q", a.DetailURL, want)
+	}
+	if len(result.Warnings) != 0 {
+		t.Fatalf("不应有警告: %#v", result.Warnings)
+	}
+
+	// 章节树的 cid 传 classroom_id
+	for _, key := range []string{"cid=20000001", "classroom_id=20000001", "sign=sign123"} {
+		if !strings.Contains(chapterQuery, key) {
+			t.Fatalf("章节树参数 %q 缺失: %s", key, chapterQuery)
+		}
+	}
+	if strings.Contains(chapterQuery, "cid=1000001") {
+		t.Fatalf("cid 不能传 course_id: %s", chapterQuery)
+	}
+	for k, want := range map[string]string{
+		"xtbz": "ykt", "Xt-Agent": "web", "X-Client": "web",
+		"university-id": "1001", "uv-id": "1001", "classroom-id": "20000001",
+	} {
+		if got := chapterHeaders.Get(k); got != want {
+			t.Fatalf("请求头 %s = %q, want %q", k, got, want)
+		}
+	}
+}
+
+func TestFetchExamChapterFailureKeepsExam(t *testing.T) {
+	learning := `{"data":[{"course_id":1000001,"classroom_id":20000001,
+		"course_name":"课程","classroom_name":"2026秋-课程-1班","university_id":1001}]}`
+	logs := `{"success":true,"data":{"now_time":1790000000,"activities":[[
+		{"id":900000000001,"type":5,"title":"某考试","create_time":1790000000,"courseware_id":"5000001"}]]}}`
+	client := newTestClient(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case learningListPath:
+			_, _ = io.WriteString(w, learning)
+		case classroomLogsPath:
+			_, _ = io.WriteString(w, logs)
+		case classroomPath + "20000001":
+			_, _ = io.WriteString(w, `{"success":true,"data":{"course_sign":"sign123"}}`)
+		case chapterPath:
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = io.WriteString(w, `{"error_code":80019,"msg":"no access"}`)
+		}
+	}), 0)
+
+	now := time.Date(2026, 11, 20, 12, 0, 0, 0, time.UTC)
+	result, err := client.Fetch(context.Background(), entity.Account{}, testSession(t, "sid"),
+		entity.FetchOptions{Now: func() time.Time { return now }}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(result.Assignments) != 1 {
+		t.Fatalf("章节树失败时考试仍应落库，实际 %d 条", len(result.Assignments))
+	}
+	a := result.Assignments[0]
+	if a.Deadline != nil {
+		t.Fatalf("截止时间应为未知: %v", a.Deadline)
+	}
+	want := client.baseURL + "/v/index/course/normalcourse/examcover/20000001/5000001?is_chapter=1"
+	if a.DetailURL != want {
+		t.Fatalf("详情地址应退回封面页: %q", a.DetailURL)
+	}
+	if !result.Complete {
+		t.Fatal("章节树失败不应影响作业完整性")
+	}
+	var found bool
+	for _, w := range result.Warnings {
+		if w.Scope == entity.ScopeCourse && strings.Contains(w.Message, "章节树") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("章节树失败必须记 warning: %#v", result.Warnings)
 	}
 }
