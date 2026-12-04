@@ -16,10 +16,14 @@ import (
 const (
 	learningListPath  = "/v/course_meta/learning_list/"
 	classroomLogsPath = "/v/course_meta/classroom_logs"
+	classroomPath     = "/v2/api/web/classrooms/"
+	chapterPath       = "/mooc-api/v1/lms/learn/course/chapter"
 
 	// activityTypeQuiz 是已确认网页路由的习题类型
 	// type 19 与视频 15/17 的链接规则尚未确认
 	activityTypeQuiz = 20
+	// activityTypeExam 是考试，活动不带 content，截止时间只在章节树里
+	activityTypeExam = 5
 )
 
 // Fetch 抓取当前学期的课程与作业
@@ -83,8 +87,22 @@ func (c *Client) Fetch(ctx context.Context, account entity.Account, session enti
 
 		course, assignments, parseWarnings, ok := parseClassroomLogs(c.baseURL, item, logs)
 		result.Courses = append(result.Courses, course)
+		examWarnings, err := c.enrichExams(ctx, item, secret.SessionID, logs, assignments)
+		if err != nil {
+			// 认证失效或取消时立即中止，本次结果丢弃
+			if errors.Is(err, entity.ErrAuthExpired) || errors.Is(err, entity.ErrCanceled) {
+				return nil, err
+			}
+			examWarnings = append(examWarnings, entity.FetchIssue{
+				Scope:   entity.ScopeCourse,
+				Ref:     item.CourseID.String(),
+				Kind:    issueKindOf(err),
+				Message: fmt.Sprintf("课程 %s 考试信息抓取失败: %v", item.CourseName, err),
+			})
+		}
 		result.Assignments = append(result.Assignments, assignments...)
 		result.Warnings = append(result.Warnings, parseWarnings...)
+		result.Warnings = append(result.Warnings, examWarnings...)
 		if !ok {
 			result.Complete = false
 		}
@@ -224,16 +242,197 @@ func parseClassroomLogs(baseURL string, item courseItem, logs *classroomLogsResp
 				ok = false
 			}
 			if assignment != nil {
-				// type 20 的网页路由已验证，其他类型保留空链接
-				if act.Type == activityTypeQuiz && act.Content != nil {
+				// type 20 的网页路由已验证；考试先用活动里的 courseware_id 拼封面页
+				switch {
+				case act.Type == activityTypeQuiz && act.Content != nil:
 					assignment.DetailURL = quizDetailURL(
 						baseURL, item.ClassroomID.String(), act.Content.LeafID.String())
+				case act.Type == activityTypeExam:
+					assignment.DetailURL = examCoverURL(
+						baseURL, item.ClassroomID.String(), act.CoursewareID.String())
 				}
 				assignments = append(assignments, *assignment)
 			}
 		}
 	}
 	return course, assignments, warnings, ok
+}
+
+// enrichExams 用章节树补齐考试的截止时间与答题页链接
+// 课程详情或章节树失败时保留封面页链接，考试仍按截止时间未知落库
+func (c *Client) enrichExams(ctx context.Context, item courseItem, sessionID string,
+	logs *classroomLogsResp, assignments []entity.Assignment) ([]entity.FetchIssue, error) {
+	index := make(map[string]int, len(assignments))
+	for i := range assignments {
+		index[assignments[i].ExternalID] = i
+	}
+
+	type examActivity struct {
+		assignment int
+		title      string
+	}
+	var exams []examActivity
+	for _, group := range logs.Data.Activities {
+		for _, act := range group {
+			if !isExamType(act.Type) {
+				continue
+			}
+			i, ok := index[act.ID.String()]
+			if !ok {
+				continue
+			}
+			exams = append(exams, examActivity{assignment: i, title: entity.NormalizeTitle(act.Title)})
+		}
+	}
+	if len(exams) == 0 {
+		return nil, nil
+	}
+
+	sign, err := c.courseSign(ctx, item.ClassroomID.String(), sessionID)
+	if err != nil {
+		if errors.Is(err, entity.ErrAuthExpired) || errors.Is(err, entity.ErrCanceled) {
+			return nil, err
+		}
+		return []entity.FetchIssue{{
+			Scope:   entity.ScopeCourse,
+			Ref:     item.CourseID.String(),
+			Kind:    issueKindOf(err),
+			Message: fmt.Sprintf("读取课程 sign 失败，考试截止时间未知: %v", err),
+		}}, nil
+	}
+	if sign == "" {
+		return []entity.FetchIssue{{
+			Scope:   entity.ScopeCourse,
+			Ref:     item.CourseID.String(),
+			Kind:    entity.IssueParse,
+			Message: "课程详情缺少 course_sign，考试截止时间未知",
+		}}, nil
+	}
+
+	groups, err := c.chapterLeaves(ctx, item, sign, sessionID)
+	if err != nil {
+		if errors.Is(err, entity.ErrAuthExpired) || errors.Is(err, entity.ErrCanceled) {
+			return nil, err
+		}
+		return []entity.FetchIssue{{
+			Scope:   entity.ScopeCourse,
+			Ref:     item.CourseID.String(),
+			Kind:    issueKindOf(err),
+			Message: fmt.Sprintf("读取章节树失败，考试截止时间未知: %v", err),
+		}}, nil
+	}
+
+	byTitle := make(map[string]chapterLeaf, len(groups))
+	for _, group := range groups {
+		for _, leaf := range group.SectionLeafList {
+			if leaf.LeafType.String() != strconv.Itoa(activityTypeExam) || !leaf.IsShow {
+				continue
+			}
+			key := entity.NormalizeTitle(leaf.Name)
+			if _, exists := byTitle[key]; !exists {
+				byTitle[key] = leaf
+			}
+		}
+	}
+
+	var warnings []entity.FetchIssue
+	for _, ex := range exams {
+		a := &assignments[ex.assignment]
+		leaf, ok := byTitle[ex.title]
+		if !ok {
+			warnings = append(warnings, entity.FetchIssue{
+				Scope:   entity.ScopeAssignment,
+				Ref:     a.ExternalID,
+				Kind:    entity.IssueParse,
+				Message: fmt.Sprintf("考试 %s 未在章节树中找到，截止时间未知", a.Title),
+			})
+			continue
+		}
+
+		switch {
+		case strings.TrimSpace(leaf.ScoreDeadline.String()) == "":
+			warnings = append(warnings, entity.FetchIssue{
+				Scope:   entity.ScopeAssignment,
+				Ref:     a.ExternalID,
+				Kind:    entity.IssueParse,
+				Message: fmt.Sprintf("考试 %s 缺少 score_deadline，截止时间未知", a.Title),
+			})
+		default:
+			deadline, ok := parseMilliseconds(leaf.ScoreDeadline)
+			if !ok {
+				warnings = append(warnings, entity.FetchIssue{
+					Scope:   entity.ScopeAssignment,
+					Ref:     a.ExternalID,
+					Kind:    entity.IssueParse,
+					Message: fmt.Sprintf("考试 score_deadline 不是 13 位毫秒: %s，截止时间未知", leaf.ScoreDeadline.String()),
+				})
+				break
+			}
+			a.Deadline = &deadline
+			a.DeadlineSource = entity.DeadlinePlatformExact
+			a.DeadlineRaw = leaf.ScoreDeadline.String()
+		}
+
+		if link := examQuizURL(c.baseURL, item.ClassroomID.String(), leaf.ID.String(), leaf.ChapterID.String()); link != "" {
+			a.DetailURL = link
+		}
+	}
+	return warnings, nil
+}
+
+// courseSign 取章节树需要的 course_sign
+func (c *Client) courseSign(ctx context.Context, classroomID, sessionID string) (string, error) {
+	resp, err := c.get(ctx, classroomPath+classroomID+"?role=5", sessionID)
+	if err != nil {
+		return "", err
+	}
+
+	var out courseDetailResp
+	if err := json.Unmarshal(resp.Raw, &out); err != nil {
+		return "", fmt.Errorf("%w: 课程详情不是 JSON: %v", entity.ErrPlatformChanged, err)
+	}
+	if out.Op == "web_redirect" {
+		return "", fmt.Errorf("%w: 课程详情被重定向到登录页", entity.ErrAuthExpired)
+	}
+	if out.Success != nil && !*out.Success {
+		return "", fmt.Errorf("%w: 课程详情 success=false msg=%s", entity.ErrPlatformChanged, out.Msg)
+	}
+	return out.Data.CourseSign, nil
+}
+
+// chapterLeaves 取章节树，cid 传 classroom_id
+func (c *Client) chapterLeaves(ctx context.Context, item courseItem, sign, sessionID string) ([]chapterGroup, error) {
+	q := url.Values{}
+	q.Set("cid", item.ClassroomID.String())
+	q.Set("classroom_id", item.ClassroomID.String())
+	q.Set("sign", sign)
+	q.Set("show_unpublished", "false")
+	q.Set("query", "")
+	q.Set("leaf_type", "")
+
+	resp, err := c.getWithHeaders(ctx, chapterPath+"?"+q.Encode(), sessionID, map[string]string{
+		"xtbz":          "ykt",
+		"Xt-Agent":      "web",
+		"X-Client":      "web",
+		"university-id": item.UniversityID.String(),
+		"uv-id":         item.UniversityID.String(),
+		"classroom-id":  item.ClassroomID.String(),
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	var out chapterResp
+	if err := json.Unmarshal(resp.Raw, &out); err != nil {
+		return nil, fmt.Errorf("%w: 章节树不是 JSON: %v", entity.ErrPlatformChanged, err)
+	}
+	if out.Op == "web_redirect" {
+		return nil, fmt.Errorf("%w: 章节树被重定向到登录页", entity.ErrAuthExpired)
+	}
+	if out.Success != nil && !*out.Success {
+		return nil, fmt.Errorf("%w: 章节树 success=false msg=%s", entity.ErrPlatformChanged, out.Msg)
+	}
+	return out.Data.CourseChapter, nil
 }
 
 // quizDetailURL 只处理已经验证过的 type 20 习题
@@ -245,15 +444,42 @@ func quizDetailURL(baseURL, classroomID, leafID string) string {
 		classroomID + "/quiz/" + leafID + "?is_chapter=1"
 }
 
+// examQuizURL 是考试的答题页，章节树能给出 leaf_id 与 node_id
+func examQuizURL(baseURL, classroomID, leafID, chapterID string) string {
+	if baseURL == "" || classroomID == "" || leafID == "" {
+		return ""
+	}
+	u := strings.TrimRight(baseURL, "/") + "/ai-workspace/lms-graph/" +
+		classroomID + "/quiz/" + leafID
+	if chapterID != "" {
+		return u + "?node_id=" + chapterID + "&is_chapter=1"
+	}
+	return u + "?is_chapter=1"
+}
+
+// examCoverURL 是考试封面页，只依赖活动里的 courseware_id
+func examCoverURL(baseURL, classroomID, examID string) string {
+	if baseURL == "" || classroomID == "" || examID == "" {
+		return ""
+	}
+	return strings.TrimRight(baseURL, "/") + "/v/index/course/normalcourse/examcover/" +
+		classroomID + "/" + examID + "?is_chapter=1"
+}
+
 // 活动类型有两套编码，同一账号的课程里并存
 //
 // 旧课使用 20（作业）与 15（视频），新课使用 19（习题/练习/作业）与 17（视频）
 // 标题能一一对应，19 按作业类、17 按视频类处理
 func isExerciseType(t int) bool { return t == 19 || t == 20 }
 
+// 考试没有 content，字段形态与作业不同
+func isExamType(t int) bool { return t == activityTypeExam }
+
+func isAssignmentType(t int) bool { return isExerciseType(t) || isExamType(t) }
+
 func isKnownActivityType(t int) bool {
 	switch t {
-	case 9, 14, 15, 17, 19, 20:
+	case 5, 9, 14, 15, 17, 19, 20:
 		return true
 	}
 	return false
@@ -271,6 +497,13 @@ func toAssignment(item courseItem, act activity) (*entity.Assignment, []entity.F
 	}
 
 	if act.Content == nil {
+		if isExamType(act.Type) {
+			// 考试活动不带 content，活动 id 稳定，先按截止时间未知落库
+			if act.ID.String() == "" {
+				return nil, []entity.FetchIssue{warn("考试活动缺少 id")}, false
+			}
+			return buildAssignment(item, act, nil, entity.DeadlineUnknown, ""), nil, true
+		}
 		if isExerciseType(act.Type) {
 			// 作业类活动都带 content，content 缺失说明响应结构变化
 			return nil, []entity.FetchIssue{warn(fmt.Sprintf("作业活动 %s 缺少 content", act.ID.String()))}, false
@@ -288,7 +521,7 @@ func toAssignment(item courseItem, act activity) (*entity.Assignment, []entity.F
 
 	scoreRaw := act.Content.ScoreD.String()
 	if scoreRaw == "" {
-		if !isExerciseType(act.Type) {
+		if !isAssignmentType(act.Type) {
 			// 带 content 的非作业类型（如授课记录）跳过落库
 			return nil, warnings, true
 		}
